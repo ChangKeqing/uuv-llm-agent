@@ -1,0 +1,65 @@
+{
+ "A": {
+  "claude:hyb": 38.33,
+  "claude:llm": 35.17,
+  "claude:llmv": 37.62,
+  "milp": 38.15,
+  "oracle": 38.33
+ },
+ "B": {
+  "claude:hyb": 24.65,
+  "claude:llm": 27.52,
+  "claude:llmv": 27.9,
+  "milp": 23.15,
+  "oracle": 24.77
+ },
+ "standby": {
+  "claude:hyb": 32.65,
+  "claude:llm": 36.33,
+  "claude:llmv": 33.85,
+  "milp": 30.07,
+  "oracle": 32.9
+ },
+ "seal_repair": {
+  "claude:hyb": 2.1,
+  "claude:llm": 2.27,
+  "claude:llmv": 2.33,
+  "milp": 2.02,
+  "oracle": 2.08
+ },
+ "inspect": {
+  "claude:hyb": 13.38,
+  "claude:llm": 7.33,
+  "claude:llmv": 8.32,
+  "milp": 14.4,
+  "oracle": 13.18
+ },
+ "LOSS_flood": {
+  "claude:hyb": 0.17,
+  "claude:llm": 0.07,
+  "claude:llmv": 0.1,
+  "milp": 0.23,
+  "oracle": 0.12
+ },
+ "IV_hold": {
+  "claude:hyb": 0.45,
+  "claude:llm": 0.12,
+  "claude:llmv": 0.3,
+  "milp": 2.62,
+  "oracle": 0.0
+ },
+ "LOSS_energy": {
+  "claude:hyb": 0.03,
+  "claude:llm": 0.25,
+  "claude:llmv": 0.05,
+  "milp": 0.5,
+  "oracle": 0.03
+ },
+ "battery_swap": {
+  "claude:hyb": 0.0,
+  "claude:llm": 0.78,
+  "claude:llmv": 0.88,
+  "milp": 0.03,
+  "oracle": 0.0
+ }
+}

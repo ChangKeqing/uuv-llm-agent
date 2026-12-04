@@ -1,0 +1,6 @@
+Highlights
+- LLM proposes UUV maintenance plans with claims that must cite source messages
+- Verifier admits only tightening claims and checks a Monte-Carlo chance constraint
+- With verifier: 0.4% over-limit sorties vs 3.8% for a full-horizon MILP
+- Gain persists on messages rewritten in the style of real work orders
+- Most gain comes from reading free text; verifier also improves the LLM's reading

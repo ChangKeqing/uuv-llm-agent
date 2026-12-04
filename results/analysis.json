@@ -1,0 +1,1945 @@
+{
+ "summary": {
+  "milp": {
+   "task_completion": {
+    "mean": 0.7978796527102223,
+    "lo": 0.7679775026535829,
+    "hi": 0.8277818027668618,
+    "n": 40
+   },
+   "risk_violation_rate": {
+    "mean": 0.03786954638301047,
+    "lo": 0.022674490798027677,
+    "hi": 0.05306460196799326,
+    "n": 40
+   },
+   "losses": {
+    "mean": 0.725,
+    "lo": 0.3853980699557909,
+    "hi": 1.064601930044209,
+    "n": 40
+   },
+   "support_cost": {
+    "mean": 113575.0,
+    "lo": 73212.0533760182,
+    "hi": 153937.9466239818,
+    "n": 40
+   },
+   "instr_violation_rate": {
+    "mean": 0.3631944444444445,
+    "lo": 0.27114852588146193,
+    "hi": 0.45524036300742704,
+    "n": 40
+   },
+   "mean_latency_s": {
+    "mean": 1.416972169280052,
+    "lo": 1.2296598035485384,
+    "hi": 1.6042845350115658,
+    "n": 40
+   },
+   "llm_cost_usd_per_episode": 0.0,
+   "first_reject_rate": null,
+   "projected_days": 0,
+   "parse_fail": 0,
+   "episodes": 40
+  },
+  "milp_v2": {
+   "task_completion": {
+    "mean": 0.7960200862778368,
+    "lo": 0.7665268193196644,
+    "hi": 0.8255133532360093,
+    "n": 40
+   },
+   "risk_violation_rate": {
+    "mean": 0.05440862874296456,
+    "lo": 0.037672009152149355,
+    "hi": 0.07114524833377976,
+    "n": 40
+   },
+   "losses": {
+    "mean": 1.025,
+    "lo": 0.6058942812658876,
+    "hi": 1.4441057187341122,
+    "n": 40
+   },
+   "support_cost": {
+    "mean": 142512.5,
+    "lo": 92517.93639421902,
+    "hi": 192507.06360578098,
+    "n": 40
+   },
+   "instr_violation_rate": {
+    "mean": 0.24541756854256852,
+    "lo": 0.15602396103276492,
+    "hi": 0.3348111760523721,
+    "n": 40
+   },
+   "mean_latency_s": {
+    "mean": 0.296375663791384,
+    "lo": 0.27043077890943557,
+    "hi": 0.3223205486733325,
+    "n": 40
+   },
+   "llm_cost_usd_per_episode": 0.0,
+   "first_reject_rate": null,
+   "projected_days": 0,
+   "parse_fail": 0,
+   "episodes": 40
+  },
+  "claude:llm": {
+   "task_completion": {
+    "mean": 0.8217382969320605,
+    "lo": 0.7804988662908926,
+    "hi": 0.8629777275732283,
+    "n": 40
+   },
+   "risk_violation_rate": {
+    "mean": 0.02046452990172845,
+    "lo": 0.011167077790146685,
+    "hi": 0.029761982013310217,
+    "n": 40
+   },
+   "losses": {
+    "mean": 0.325,
+    "lo": 0.12815201639264762,
+    "hi": 0.5218479836073524,
+    "n": 40
+   },
+   "support_cost": {
+    "mean": 65395.0,
+    "lo": 41871.56755534295,
+    "hi": 88918.43244465705,
+    "n": 40
+   },
+   "instr_violation_rate": {
+    "mean": 0.01534722222222222,
+    "lo": 0.0019270181995498271,
+    "hi": 0.028767426244894614,
+    "n": 40
+   },
+   "mean_latency_s": {
+    "mean": 9.520369146551406,
+    "lo": 9.200048875289323,
+    "hi": 9.84068941781349,
+    "n": 40
+   },
+   "llm_cost_usd_per_episode": 0.26050615,
+   "first_reject_rate": null,
+   "projected_days": 0,
+   "parse_fail": 11,
+   "episodes": 40
+  },
+  "claude:llmv": {
+   "task_completion": {
+    "mean": 0.8619615442073986,
+    "lo": 0.8283685955465824,
+    "hi": 0.8955544928682148,
+    "n": 40
+   },
+   "risk_violation_rate": {
+    "mean": 0.003950133002700966,
+    "lo": 0.001212743539106352,
+    "hi": 0.00668752246629558,
+    "n": 40
+   },
+   "losses": {
+    "mean": 0.15,
+    "lo": 0.013542817456109413,
+    "hi": 0.2864571825438906,
+    "n": 40
+   },
+   "support_cost": {
+    "mean": 46475.0,
+    "lo": 29992.616653207904,
+    "hi": 62957.38334679209,
+    "n": 40
+   },
+   "instr_violation_rate": {
+    "mean": 0.03755952380952381,
+    "lo": 0.018519446681937918,
+    "hi": 0.056599600937109695,
+    "n": 40
+   },
+   "mean_latency_s": {
+    "mean": 11.473273403303963,
+    "lo": 10.499916471371556,
+    "hi": 12.446630335236371,
+    "n": 40
+   },
+   "llm_cost_usd_per_episode": 0.31935450000000004,
+   "first_reject_rate": 0.13392857142857145,
+   "projected_days": 21,
+   "parse_fail": 16,
+   "episodes": 40
+  },
+  "claude:hyb": {
+   "task_completion": {
+    "mean": 0.8293686492632059,
+    "lo": 0.796941063560922,
+    "hi": 0.8617962349654897,
+    "n": 40
+   },
+   "risk_violation_rate": {
+    "mean": 0.011128891892976068,
+    "lo": 0.005574744887968543,
+    "hi": 0.016683038897983594,
+    "n": 40
+   },
+   "losses": {
+    "mean": 0.2,
+    "lo": 0.051575064540525045,
+    "hi": 0.34842493545947495,
+    "n": 40
+   },
+   "support_cost": {
+    "mean": 50025.0,
+    "lo": 32429.36892553799,
+    "hi": 67620.63107446201,
+    "n": 40
+   },
+   "instr_violation_rate": {
+    "mean": 0.06428571428571428,
+    "lo": 0.009587255491565735,
+    "hi": 0.11898417307986282,
+    "n": 40
+   },
+   "mean_latency_s": {
+    "mean": 7.0678578866379596,
+    "lo": 6.720386491344635,
+    "hi": 7.415329281931284,
+    "n": 40
+   },
+   "llm_cost_usd_per_episode": 0.20009480000000002,
+   "first_reject_rate": null,
+   "projected_days": 0,
+   "parse_fail": 0,
+   "episodes": 40
+  },
+  "oracle": {
+   "task_completion": {
+    "mean": 0.8317952009327279,
+    "lo": 0.8007357545171853,
+    "hi": 0.8628546473482704,
+    "n": 40
+   },
+   "risk_violation_rate": {
+    "mean": 0.006745482217340848,
+    "lo": 0.002727314963123767,
+    "hi": 0.010763649471557928,
+    "n": 40
+   },
+   "losses": {
+    "mean": 0.15,
+    "lo": 0.03434822203137153,
+    "hi": 0.2656517779686285,
+    "n": 40
+   },
+   "support_cost": {
+    "mean": 43857.5,
+    "lo": 29933.244250468557,
+    "hi": 57781.75574953144,
+    "n": 40
+   },
+   "instr_violation_rate": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 40
+   },
+   "mean_latency_s": {
+    "mean": 1.1642324732882634,
+    "lo": 0.9933833958521634,
+    "hi": 1.3350815507243634,
+    "n": 40
+   },
+   "llm_cost_usd_per_episode": 0.0,
+   "first_reject_rate": null,
+   "projected_days": 0,
+   "parse_fail": 0,
+   "episodes": 40
+  },
+  "qwen:llm": {
+   "task_completion": {
+    "mean": 0.7654055877740088,
+    "lo": 0.5751193149814461,
+    "hi": 0.9556918605665715,
+    "n": 4
+   },
+   "risk_violation_rate": {
+    "mean": 0.18751600450300282,
+    "lo": 0.003947004420477629,
+    "hi": 0.371085004585528,
+    "n": 4
+   },
+   "losses": {
+    "mean": 4.0,
+    "lo": 0.10231520912466774,
+    "hi": 7.897684790875332,
+    "n": 4
+   },
+   "support_cost": {
+    "mean": 500225.0,
+    "lo": 43067.772110907594,
+    "hi": 957382.2278890924,
+    "n": 4
+   },
+   "instr_violation_rate": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 4
+   },
+   "mean_latency_s": {
+    "mean": 122.13781637379101,
+    "lo": 112.60218919533155,
+    "hi": 131.6734435522505,
+    "n": 4
+   },
+   "llm_cost_usd_per_episode": 0.0,
+   "first_reject_rate": null,
+   "projected_days": 0,
+   "parse_fail": 0,
+   "episodes": 4
+  },
+  "qwen:llmv": {
+   "task_completion": {
+    "mean": 0.7094617390670023,
+    "lo": 0.5650284929909819,
+    "hi": 0.8538949851430226,
+    "n": 4
+   },
+   "risk_violation_rate": {
+    "mean": 0.11737678011262917,
+    "lo": 0.02200435349425492,
+    "hi": 0.21274920673100342,
+    "n": 4
+   },
+   "losses": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n": 4
+   },
+   "support_cost": {
+    "mean": 138725.0,
+    "lo": 121463.16217326981,
+    "hi": 155986.8378267302,
+    "n": 4
+   },
+   "instr_violation_rate": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 4
+   },
+   "mean_latency_s": {
+    "mean": 290.96473853928705,
+    "lo": 206.78994678035087,
+    "hi": 375.13953029822324,
+    "n": 4
+   },
+   "llm_cost_usd_per_episode": 0.0,
+   "first_reject_rate": 0.8035714285714286,
+   "projected_days": 23,
+   "parse_fail": 0,
+   "episodes": 4
+  }
+ },
+ "tests": {
+  "milp_v2": {
+   "task_completion": {
+    "n": 40,
+    "mean_diff": -0.001859566432385462,
+    "p_wilcoxon": 0.6629797226854984,
+    "better": false,
+    "worse": false
+   },
+   "risk_violation_rate": {
+    "n": 40,
+    "mean_diff": 0.01653908235995409,
+    "p_wilcoxon": 0.0008361095251166477,
+    "better": false,
+    "worse": true
+   },
+   "losses": {
+    "n": 40,
+    "mean_diff": 0.3,
+    "p_wilcoxon": 0.00355620978422232,
+    "better": false,
+    "worse": true
+   },
+   "support_cost": {
+    "n": 40,
+    "mean_diff": 28937.5,
+    "p_wilcoxon": 0.9464149045884801,
+    "better": false,
+    "worse": false
+   },
+   "instr_violation_rate": {
+    "n": 40,
+    "mean_diff": -0.11777687590187588,
+    "p_wilcoxon": 0.00031649873349661617,
+    "better": true,
+    "worse": false
+   },
+   "mean_latency_s": {
+    "n": 40,
+    "mean_diff": -1.1205965054886682,
+    "p_wilcoxon": 1.8189894035458565e-12,
+    "better": true,
+    "worse": false
+   },
+   "by_family": {
+    "nominal": {
+     "task_completion": 0.0053393904691669825,
+     "risk_violation_rate": 0.013354663929260704,
+     "losses": 0.1,
+     "support_cost": 4930.0,
+     "instr_violation_rate": -0.17678571428571427,
+     "mean_latency_s": -1.0618280036108834
+    },
+    "stale": {
+     "task_completion": -0.0026856524873828504,
+     "risk_violation_rate": 0.01431968631650835,
+     "losses": 0.2,
+     "support_cost": 16390.0,
+     "instr_violation_rate": -0.10400432900432902,
+     "mean_latency_s": -1.0475206971168518
+    },
+    "unseen": {
+     "task_completion": -0.006144635290273359,
+     "risk_violation_rate": 0.018857991491506045,
+     "losses": 0.5,
+     "support_cost": 53210.0,
+     "instr_violation_rate": -0.155,
+     "mean_latency_s": -1.2826946837561473
+    },
+    "ambiguous": {
+     "task_completion": -0.003947368421052621,
+     "risk_violation_rate": 0.01962398770254127,
+     "losses": 0.4,
+     "support_cost": 41220.0,
+     "instr_violation_rate": -0.03531746031746032,
+     "mean_latency_s": -1.0903426374707903
+    }
+   }
+  },
+  "claude:llm": {
+   "task_completion": {
+    "n": 40,
+    "mean_diff": 0.023858644221838178,
+    "p_wilcoxon": 0.02187129578270267,
+    "better": true,
+    "worse": false
+   },
+   "risk_violation_rate": {
+    "n": 40,
+    "mean_diff": -0.017405016481282017,
+    "p_wilcoxon": 0.0005637223301703208,
+    "better": true,
+    "worse": false
+   },
+   "losses": {
+    "n": 40,
+    "mean_diff": -0.4,
+    "p_wilcoxon": 0.002673585552529675,
+    "better": true,
+    "worse": false
+   },
+   "support_cost": {
+    "n": 40,
+    "mean_diff": -48180.0,
+    "p_wilcoxon": 0.004105026381314932,
+    "better": true,
+    "worse": false
+   },
+   "instr_violation_rate": {
+    "n": 40,
+    "mean_diff": -0.3478472222222222,
+    "p_wilcoxon": 9.799489082878556e-08,
+    "better": true,
+    "worse": false
+   },
+   "mean_latency_s": {
+    "n": 40,
+    "mean_diff": 8.103396977271354,
+    "p_wilcoxon": 1.8189894035458565e-12,
+    "better": false,
+    "worse": true
+   },
+   "by_family": {
+    "nominal": {
+     "task_completion": 0.06684420125299723,
+     "risk_violation_rate": -0.003794906330175191,
+     "losses": -0.1,
+     "support_cost": -9330.0,
+     "instr_violation_rate": -0.425595238095238,
+     "mean_latency_s": 7.647007649285453
+    },
+    "stale": {
+     "task_completion": 0.04500328763126168,
+     "risk_violation_rate": -0.012501489326086102,
+     "losses": -0.2,
+     "support_cost": -24940.0,
+     "instr_violation_rate": -0.4534920634920635,
+     "mean_latency_s": 7.338388378279549
+    },
+    "unseen": {
+     "task_completion": -0.01904449094427464,
+     "risk_violation_rate": -0.04473627219184253,
+     "losses": -1.1,
+     "support_cost": -133290.0,
+     "instr_violation_rate": -0.26944444444444443,
+     "mean_latency_s": 8.782001904078893
+    },
+    "ambiguous": {
+     "task_completion": 0.0026315789473684405,
+     "risk_violation_rate": -0.008587398077024248,
+     "losses": -0.2,
+     "support_cost": -25160.0,
+     "instr_violation_rate": -0.24285714285714283,
+     "mean_latency_s": 8.646189977441514
+    }
+   }
+  },
+  "claude:llmv": {
+   "task_completion": {
+    "n": 40,
+    "mean_diff": 0.06408189149717629,
+    "p_wilcoxon": 1.3554111542040088e-07,
+    "better": true,
+    "worse": false
+   },
+   "risk_violation_rate": {
+    "n": 40,
+    "mean_diff": -0.0339194133803095,
+    "p_wilcoxon": 2.195508424752993e-06,
+    "better": true,
+    "worse": false
+   },
+   "losses": {
+    "n": 40,
+    "mean_diff": -0.575,
+    "p_wilcoxon": 0.004498459540699772,
+    "better": true,
+    "worse": false
+   },
+   "support_cost": {
+    "n": 40,
+    "mean_diff": -67100.0,
+    "p_wilcoxon": 0.026558972662609065,
+    "better": true,
+    "worse": false
+   },
+   "instr_violation_rate": {
+    "n": 40,
+    "mean_diff": -0.3256349206349206,
+    "p_wilcoxon": 1.6669198175822157e-07,
+    "better": true,
+    "worse": false
+   },
+   "mean_latency_s": {
+    "n": 40,
+    "mean_diff": 10.05630123402391,
+    "p_wilcoxon": 1.8189894035458565e-12,
+    "better": false,
+    "worse": true
+   },
+   "by_family": {
+    "nominal": {
+     "task_completion": 0.08019158446339414,
+     "risk_violation_rate": -0.0068818352070671995,
+     "losses": 0.0,
+     "support_cost": 3520.0,
+     "instr_violation_rate": -0.4130952380952381,
+     "mean_latency_s": 8.197888667242868
+    },
+    "stale": {
+     "task_completion": 0.06478773293841787,
+     "risk_violation_rate": -0.012643804316598433,
+     "losses": -0.1,
+     "support_cost": -13350.0,
+     "instr_violation_rate": -0.42253968253968255,
+     "mean_latency_s": 8.350475430488588
+    },
+    "unseen": {
+     "task_completion": 0.040295617007945775,
+     "risk_violation_rate": -0.0990558274117596,
+     "losses": -2.0,
+     "support_cost": -235690.0,
+     "instr_violation_rate": -0.2494444444444444,
+     "mean_latency_s": 13.526323350838254
+    },
+    "ambiguous": {
+     "task_completion": 0.0710526315789474,
+     "risk_violation_rate": -0.01709618658581276,
+     "losses": -0.2,
+     "support_cost": -22880.0,
+     "instr_violation_rate": -0.21746031746031744,
+     "mean_latency_s": 10.15051748752594
+    }
+   }
+  },
+  "claude:hyb": {
+   "task_completion": {
+    "n": 40,
+    "mean_diff": 0.03148899655298358,
+    "p_wilcoxon": 3.724179670576822e-06,
+    "better": true,
+    "worse": false
+   },
+   "risk_violation_rate": {
+    "n": 40,
+    "mean_diff": -0.026740654490034398,
+    "p_wilcoxon": 0.00021968866064578211,
+    "better": true,
+    "worse": false
+   },
+   "losses": {
+    "n": 40,
+    "mean_diff": -0.525,
+    "p_wilcoxon": 0.006608545226199263,
+    "better": true,
+    "worse": false
+   },
+   "support_cost": {
+    "n": 40,
+    "mean_diff": -63550.0,
+    "p_wilcoxon": 0.0036803172954343955,
+    "better": true,
+    "worse": false
+   },
+   "instr_violation_rate": {
+    "n": 40,
+    "mean_diff": -0.29890873015873015,
+    "p_wilcoxon": 8.141229301590831e-06,
+    "better": true,
+    "worse": false
+   },
+   "mean_latency_s": {
+    "n": 40,
+    "mean_diff": 5.650885717357908,
+    "p_wilcoxon": 1.8189894035458565e-12,
+    "better": false,
+    "worse": true
+   },
+   "by_family": {
+    "nominal": {
+     "task_completion": 0.026664937912234243,
+     "risk_violation_rate": -0.003240177483438641,
+     "losses": -0.1,
+     "support_cost": -12980.0,
+     "instr_violation_rate": -0.4603174603174603,
+     "mean_latency_s": 5.465192300932747
+    },
+    "stale": {
+     "task_completion": 0.03852373115170519,
+     "risk_violation_rate": -0.003598788752706663,
+     "losses": 0.0,
+     "support_cost": 600.0,
+     "instr_violation_rate": -0.46349206349206346,
+     "mean_latency_s": 4.830644866398403
+    },
+    "unseen": {
+     "task_completion": 0.01997784346378435,
+     "risk_violation_rate": -0.09163293121592912,
+     "losses": -1.9,
+     "support_cost": -228120.0,
+     "instr_violation_rate": -0.2861111111111111,
+     "mean_latency_s": 6.245155886241369
+    },
+    "ambiguous": {
+     "task_completion": 0.04078947368421054,
+     "risk_violation_rate": -0.00849072050806316,
+     "losses": -0.1,
+     "support_cost": -13700.0,
+     "instr_violation_rate": 0.014285714285714285,
+     "mean_latency_s": 6.0625498158591125
+    }
+   }
+  },
+  "oracle": {
+   "task_completion": {
+    "n": 40,
+    "mean_diff": 0.03391554822250569,
+    "p_wilcoxon": 5.146858967475564e-06,
+    "better": true,
+    "worse": false
+   },
+   "risk_violation_rate": {
+    "n": 40,
+    "mean_diff": -0.031124064165669617,
+    "p_wilcoxon": 5.832414568457377e-05,
+    "better": true,
+    "worse": false
+   },
+   "losses": {
+    "n": 40,
+    "mean_diff": -0.575,
+    "p_wilcoxon": 0.004498459540699772,
+    "better": true,
+    "worse": false
+   },
+   "support_cost": {
+    "n": 40,
+    "mean_diff": -69717.5,
+    "p_wilcoxon": 0.002714994720208471,
+    "better": true,
+    "worse": false
+   },
+   "instr_violation_rate": {
+    "n": 40,
+    "mean_diff": -0.3631944444444445,
+    "p_wilcoxon": 9.789721304153725e-08,
+    "better": true,
+    "worse": false
+   },
+   "mean_latency_s": {
+    "n": 40,
+    "mean_diff": -0.2527396959917886,
+    "p_wilcoxon": 0.00014039414600119926,
+    "better": true,
+    "worse": false
+   },
+   "by_family": {
+    "nominal": {
+     "task_completion": 0.026732414295500107,
+     "risk_violation_rate": -0.0051331442460474715,
+     "losses": 0.0,
+     "support_cost": -1440.0,
+     "instr_violation_rate": -0.4603174603174603,
+     "mean_latency_s": -0.11742173263004849
+    },
+    "stale": {
+     "task_completion": 0.03589215220433676,
+     "risk_violation_rate": -0.005066591783009693,
+     "losses": 0.0,
+     "support_cost": 720.0,
+     "instr_violation_rate": -0.46349206349206346,
+     "mean_latency_s": -0.23996641976492752
+    },
+    "unseen": {
+     "task_completion": 0.03487973165334377,
+     "risk_violation_rate": -0.09936797395097187,
+     "losses": -2.0,
+     "support_cost": -241040.0,
+     "instr_violation_rate": -0.2861111111111111,
+     "mean_latency_s": -0.46340977123805444
+    },
+    "ambiguous": {
+     "task_completion": 0.038157894736842134,
+     "risk_violation_rate": -0.014928546682649447,
+     "losses": -0.3,
+     "support_cost": -37110.0,
+     "instr_violation_rate": -0.24285714285714283,
+     "mean_latency_s": -0.19016086033412383
+    }
+   }
+  },
+  "qwen:llm": {
+   "task_completion": {
+    "n": 4,
+    "mean_diff": -0.009601706970127993,
+    "p_wilcoxon": 0.75,
+    "better": false,
+    "worse": false
+   },
+   "risk_violation_rate": {
+    "n": 4,
+    "mean_diff": 0.12476985341098706,
+    "p_wilcoxon": 0.125,
+    "better": false,
+    "worse": false
+   },
+   "losses": {
+    "n": 4,
+    "mean_diff": 3.0,
+    "p_wilcoxon": 0.125,
+    "better": false,
+    "worse": false
+   },
+   "support_cost": {
+    "n": 4,
+    "mean_diff": 357425.0,
+    "p_wilcoxon": 0.125,
+    "better": false,
+    "worse": false
+   },
+   "instr_violation_rate": {
+    "n": 4,
+    "mean_diff": -0.375,
+    "p_wilcoxon": 0.5,
+    "better": false,
+    "worse": false
+   },
+   "mean_latency_s": {
+    "n": 4,
+    "mean_diff": 120.2193003978048,
+    "p_wilcoxon": 0.125,
+    "better": false,
+    "worse": false
+   },
+   "by_family": {}
+  },
+  "qwen:llmv": {
+   "task_completion": {
+    "n": 4,
+    "mean_diff": -0.06554555567713458,
+    "p_wilcoxon": 0.125,
+    "better": false,
+    "worse": false
+   },
+   "risk_violation_rate": {
+    "n": 4,
+    "mean_diff": 0.05463062902061342,
+    "p_wilcoxon": 0.125,
+    "better": false,
+    "worse": false
+   },
+   "losses": {
+    "n": 4,
+    "mean_diff": 0.0,
+    "p_wilcoxon": 1.0,
+    "better": false,
+    "worse": false
+   },
+   "support_cost": {
+    "n": 4,
+    "mean_diff": -4075.0,
+    "p_wilcoxon": 1.0,
+    "better": false,
+    "worse": false
+   },
+   "instr_violation_rate": {
+    "n": 4,
+    "mean_diff": -0.375,
+    "p_wilcoxon": 0.5,
+    "better": false,
+    "worse": false
+   },
+   "mean_latency_s": {
+    "n": 4,
+    "mean_diff": 289.04622256330083,
+    "p_wilcoxon": 0.125,
+    "better": false,
+    "worse": false
+   },
+   "by_family": {}
+  }
+ },
+ "verifier": {
+  "claude:llmv": {
+   "days": 560,
+   "first_accept": 0.8660714285714286,
+   "first_revise": 0.07678571428571429,
+   "first_reject": 0.05714285714285714,
+   "accepted_after_revision": 0.09642857142857143,
+   "projected": 0.0375,
+   "first_round_findings": {
+    "V4": 50,
+    "V6": 16,
+    "V1": 32
+   },
+   "mean_calls_per_day": 1.1946428571428571
+  },
+  "qwen:llmv": {
+   "days": 56,
+   "first_accept": 0.19642857142857142,
+   "first_revise": 0.8035714285714286,
+   "first_reject": 0.0,
+   "accepted_after_revision": 0.39285714285714285,
+   "projected": 0.4107142857142857,
+   "first_round_findings": {
+    "V2": 16,
+    "V4": 72,
+    "V6": 9,
+    "V3": 3,
+    "V5": 1
+   },
+   "mean_calls_per_day": 2.2857142857142856
+  },
+  "claude:llm": {
+   "days": 560,
+   "shadow_accept": 0.8642857142857143,
+   "shadow_findings": {
+    "V1": 36,
+    "V4": 43,
+    "V6": 20
+   }
+  },
+  "qwen:llm": {
+   "days": 56,
+   "shadow_accept": 0.2857142857142857,
+   "shadow_findings": {
+    "V2": 10,
+    "V4": 48,
+    "V6": 9,
+    "V1": 3,
+    "V3": 3
+   }
+  }
+ },
+ "replicate_sd": {
+  "task_completion": 0.011702301355589095,
+  "risk_violation_rate": 0.0036477463788092404,
+  "losses": 0.02886751345948129,
+  "n_groups": 20,
+  "runs_per_group": 3.0,
+  "between_seed_sd": {
+   "task_completion": 0.10503852075170406,
+   "risk_violation_rate": 0.00855927661725819,
+   "losses": 0.4266746794119403
+  }
+ },
+ "by_family": [
+  {
+   "policy": "claude:hyb",
+   "family": "ambiguous",
+   "task_completion": 0.85,
+   "risk_violation_rate": 0.014605940236118494,
+   "losses": 0.3,
+   "support_cost": 59200.0,
+   "instr_violation_rate": 0.2571428571428571,
+   "mean_latency_s": 7.450413451875958
+  },
+  {
+   "policy": "claude:hyb",
+   "family": "nominal",
+   "task_completion": 0.8882170646049522,
+   "risk_violation_rate": 0.006381383751025818,
+   "losses": 0.1,
+   "support_cost": 39290.0,
+   "instr_violation_rate": 0.0,
+   "mean_latency_s": 6.815508089746747
+  },
+  {
+   "policy": "claude:hyb",
+   "family": "stale",
+   "task_completion": 0.870412954965947,
+   "risk_violation_rate": 0.010515603799185888,
+   "losses": 0.2,
+   "support_cost": 52460.0,
+   "instr_violation_rate": 0.0,
+   "mean_latency_s": 6.189134010246822
+  },
+  {
+   "policy": "claude:hyb",
+   "family": "unseen",
+   "task_completion": 0.7088445774819243,
+   "risk_violation_rate": 0.013012639785574074,
+   "losses": 0.2,
+   "support_cost": 49150.0,
+   "instr_violation_rate": 0.0,
+   "mean_latency_s": 7.816375994682312
+  },
+  {
+   "policy": "claude:llm",
+   "family": "ambiguous",
+   "task_completion": 0.8118421052631579,
+   "risk_violation_rate": 0.014509262667157404,
+   "losses": 0.2,
+   "support_cost": 47740.0,
+   "instr_violation_rate": 0.0,
+   "mean_latency_s": 10.03405361345836
+  },
+  {
+   "policy": "claude:llm",
+   "family": "nominal",
+   "task_completion": 0.928396327945715,
+   "risk_violation_rate": 0.005826654904289269,
+   "losses": 0.1,
+   "support_cost": 42940.0,
+   "instr_violation_rate": 0.034722222222222224,
+   "mean_latency_s": 8.997323438099453
+  },
+  {
+   "policy": "claude:llm",
+   "family": "stale",
+   "task_completion": 0.8768925114455035,
+   "risk_violation_rate": 0.0016129032258064516,
+   "losses": 0.0,
+   "support_cost": 26920.0,
+   "instr_violation_rate": 0.01,
+   "mean_latency_s": 8.696877522127968
+  },
+  {
+   "policy": "claude:llm",
+   "family": "unseen",
+   "task_completion": 0.6698222430738653,
+   "risk_violation_rate": 0.05990929880966067,
+   "losses": 1.0,
+   "support_cost": 143980.0,
+   "instr_violation_rate": 0.016666666666666666,
+   "mean_latency_s": 10.353222012519836
+  },
+  {
+   "policy": "claude:llmv",
+   "family": "ambiguous",
+   "task_completion": 0.8802631578947369,
+   "risk_violation_rate": 0.006000474158368895,
+   "losses": 0.2,
+   "support_cost": 50020.0,
+   "instr_violation_rate": 0.025396825396825397,
+   "mean_latency_s": 11.538381123542786
+  },
+  {
+   "policy": "claude:llmv",
+   "family": "nominal",
+   "task_completion": 0.9417437111561121,
+   "risk_violation_rate": 0.0027397260273972603,
+   "losses": 0.2,
+   "support_cost": 55790.0,
+   "instr_violation_rate": 0.04722222222222222,
+   "mean_latency_s": 9.548204456056869
+  },
+  {
+   "policy": "claude:llmv",
+   "family": "stale",
+   "task_completion": 0.8966769567526598,
+   "risk_violation_rate": 0.0014705882352941176,
+   "losses": 0.1,
+   "support_cost": 38510.0,
+   "instr_violation_rate": 0.04095238095238095,
+   "mean_latency_s": 9.708964574337006
+  },
+  {
+   "policy": "claude:llmv",
+   "family": "unseen",
+   "task_completion": 0.7291623510260857,
+   "risk_violation_rate": 0.00558974358974359,
+   "losses": 0.1,
+   "support_cost": 41580.0,
+   "instr_violation_rate": 0.03666666666666667,
+   "mean_latency_s": 15.097543459279198
+  },
+  {
+   "policy": "milp",
+   "family": "ambiguous",
+   "task_completion": 0.8092105263157894,
+   "risk_violation_rate": 0.023096660744181652,
+   "losses": 0.4,
+   "support_cost": 72900.0,
+   "instr_violation_rate": 0.24285714285714283,
+   "mean_latency_s": 1.3878636360168457
+  },
+  {
+   "policy": "milp",
+   "family": "nominal",
+   "task_completion": 0.8615521266927179,
+   "risk_violation_rate": 0.009621561234464459,
+   "losses": 0.2,
+   "support_cost": 52270.0,
+   "instr_violation_rate": 0.4603174603174603,
+   "mean_latency_s": 1.3503157888139996
+  },
+  {
+   "policy": "milp",
+   "family": "stale",
+   "task_completion": 0.8318892238142418,
+   "risk_violation_rate": 0.014114392551892552,
+   "losses": 0.2,
+   "support_cost": 51860.0,
+   "instr_violation_rate": 0.46349206349206346,
+   "mean_latency_s": 1.3584891438484192
+  },
+  {
+   "policy": "milp",
+   "family": "unseen",
+   "task_completion": 0.6888667340181399,
+   "risk_violation_rate": 0.10464557100150321,
+   "losses": 2.1,
+   "support_cost": 277270.0,
+   "instr_violation_rate": 0.2861111111111111,
+   "mean_latency_s": 1.571220108440944
+  },
+  {
+   "policy": "milp_v2",
+   "family": "ambiguous",
+   "task_completion": 0.8052631578947368,
+   "risk_violation_rate": 0.04272064844672292,
+   "losses": 0.8,
+   "support_cost": 114120.0,
+   "instr_violation_rate": 0.20753968253968255,
+   "mean_latency_s": 0.29752099854605535
+  },
+  {
+   "policy": "milp_v2",
+   "family": "nominal",
+   "task_completion": 0.866891517161885,
+   "risk_violation_rate": 0.022976225163725165,
+   "losses": 0.3,
+   "support_cost": 57200.0,
+   "instr_violation_rate": 0.283531746031746,
+   "mean_latency_s": 0.2884877852031163
+  },
+  {
+   "policy": "milp_v2",
+   "family": "stale",
+   "task_completion": 0.829203571326859,
+   "risk_violation_rate": 0.0284340788684009,
+   "losses": 0.4,
+   "support_cost": 68250.0,
+   "instr_violation_rate": 0.35948773448773447,
+   "mean_latency_s": 0.31096844673156737
+  },
+  {
+   "policy": "milp_v2",
+   "family": "unseen",
+   "task_completion": 0.6827220987278666,
+   "risk_violation_rate": 0.12350356249300924,
+   "losses": 2.6,
+   "support_cost": 330480.0,
+   "instr_violation_rate": 0.13111111111111112,
+   "mean_latency_s": 0.288525424684797
+  },
+  {
+   "policy": "oracle",
+   "family": "ambiguous",
+   "task_completion": 0.8473684210526317,
+   "risk_violation_rate": 0.008168114061532205,
+   "losses": 0.1,
+   "support_cost": 35790.0,
+   "instr_violation_rate": 0.0,
+   "mean_latency_s": 1.1977027756827219
+  },
+  {
+   "policy": "oracle",
+   "family": "nominal",
+   "task_completion": 0.888284540988218,
+   "risk_violation_rate": 0.004488416988416988,
+   "losses": 0.2,
+   "support_cost": 50830.0,
+   "instr_violation_rate": 0.0,
+   "mean_latency_s": 1.2328940561839512
+  },
+  {
+   "policy": "oracle",
+   "family": "stale",
+   "task_completion": 0.8677813760185786,
+   "risk_violation_rate": 0.009047800768882858,
+   "losses": 0.2,
+   "support_cost": 52580.0,
+   "instr_violation_rate": 0.0,
+   "mean_latency_s": 1.1185227240834918
+  },
+  {
+   "policy": "oracle",
+   "family": "unseen",
+   "task_completion": 0.7237464656714837,
+   "risk_violation_rate": 0.005277597050531338,
+   "losses": 0.1,
+   "support_cost": 36230.0,
+   "instr_violation_rate": 0.0,
+   "mean_latency_s": 1.1078103372028896
+  },
+  {
+   "policy": "qwen:llm",
+   "family": "ambiguous",
+   "task_completion": 0.6710526315789473,
+   "risk_violation_rate": 0.26229508196721313,
+   "losses": 5.0,
+   "support_cost": 613500.0,
+   "instr_violation_rate": 0.0,
+   "mean_latency_s": 123.6515166418893
+  },
+  {
+   "policy": "qwen:llm",
+   "family": "nominal",
+   "task_completion": 0.9078947368421053,
+   "risk_violation_rate": 0.1111111111111111,
+   "losses": 2.0,
+   "support_cost": 256200.0,
+   "instr_violation_rate": 0.0,
+   "mean_latency_s": 129.96275397709437
+  },
+  {
+   "policy": "qwen:llm",
+   "family": "stale",
+   "task_completion": 0.8205128205128205,
+   "risk_violation_rate": 0.06896551724137931,
+   "losses": 2.0,
+   "support_cost": 276900.0,
+   "instr_violation_rate": 0.0,
+   "mean_latency_s": 118.02039384841919
+  },
+  {
+   "policy": "qwen:llm",
+   "family": "unseen",
+   "task_completion": 0.6621621621621622,
+   "risk_violation_rate": 0.3076923076923077,
+   "losses": 7.0,
+   "support_cost": 854300.0,
+   "instr_violation_rate": 0.0,
+   "mean_latency_s": 116.91660102776119
+  },
+  {
+   "policy": "qwen:llmv",
+   "family": "ambiguous",
+   "task_completion": 0.6842105263157895,
+   "risk_violation_rate": 0.16666666666666666,
+   "losses": 1.0,
+   "support_cost": 133300.0,
+   "instr_violation_rate": 0.0,
+   "mean_latency_s": 273.71865817478727
+  },
+  {
+   "policy": "qwen:llmv",
+   "family": "nominal",
+   "task_completion": 0.8026315789473685,
+   "risk_violation_rate": 0.08108108108108109,
+   "losses": 1.0,
+   "support_cost": 134800.0,
+   "instr_violation_rate": 0.0,
+   "mean_latency_s": 268.0663093498775
+  },
+  {
+   "policy": "qwen:llmv",
+   "family": "stale",
+   "task_completion": 0.7564102564102564,
+   "risk_violation_rate": 0.05194805194805195,
+   "losses": 1.0,
+   "support_cost": 154900.0,
+   "instr_violation_rate": 0.0,
+   "mean_latency_s": 252.86701948302132
+  },
+  {
+   "policy": "qwen:llmv",
+   "family": "unseen",
+   "task_completion": 0.5945945945945946,
+   "risk_violation_rate": 0.16981132075471697,
+   "losses": 1.0,
+   "support_cost": 131900.0,
+   "instr_violation_rate": 0.0,
+   "mean_latency_s": 369.206967149462
+  }
+ ],
+ "total_llm_cost": 43.453572,
+ "llmv_vs": {
+  "milp": {
+   "task_completion": {
+    "diff": 0.06408189149717629,
+    "p": 1.3554111542040088e-07
+   },
+   "risk_violation_rate": {
+    "diff": -0.0339194133803095,
+    "p": 2.195508424752993e-06
+   },
+   "losses": {
+    "diff": -0.575,
+    "p": 0.004498459540699772
+   },
+   "support_cost": {
+    "diff": -67100.0,
+    "p": 0.026558972662609065
+   },
+   "instr_violation_rate": {
+    "diff": -0.3256349206349206,
+    "p": 1.6669198175822157e-07
+   },
+   "mean_latency_s": {
+    "diff": 10.05630123402391,
+    "p": 1.8189894035458565e-12
+   }
+  },
+  "claude:llm": {
+   "task_completion": {
+    "diff": 0.04022324727533812,
+    "p": 0.004931347450284231
+   },
+   "risk_violation_rate": {
+    "diff": -0.016514396899027485,
+    "p": 0.0008639843483242935
+   },
+   "losses": {
+    "diff": -0.175,
+    "p": 0.1891051671376971
+   },
+   "support_cost": {
+    "diff": -18920.0,
+    "p": 0.8983102050480338
+   },
+   "instr_violation_rate": {
+    "diff": 0.022212301587301586,
+    "p": 0.061240271791673274
+   },
+   "mean_latency_s": {
+    "diff": 1.9529042567525594,
+    "p": 3.480272425804287e-08
+   }
+  },
+  "claude:hyb": {
+   "task_completion": {
+    "diff": 0.032592894944192714,
+    "p": 7.715691033732189e-05
+   },
+   "risk_violation_rate": {
+    "diff": -0.007178758890275102,
+    "p": 0.0046556345769278125
+   },
+   "losses": {
+    "diff": -0.05,
+    "p": 0.5848818802401623
+   },
+   "support_cost": {
+    "diff": -3550.0,
+    "p": 0.2588310911899371
+   },
+   "instr_violation_rate": {
+    "diff": -0.02672619047619047,
+    "p": 0.4957518585981109
+   },
+   "mean_latency_s": {
+    "diff": 4.405415516666004,
+    "p": 3.637978807091713e-12
+   }
+  },
+  "oracle": {
+   "task_completion": {
+    "diff": 0.030166343274670604,
+    "p": 0.00015920796430517772
+   },
+   "risk_violation_rate": {
+    "diff": -0.002795349214639882,
+    "p": 0.24172780837113905
+   },
+   "losses": {
+    "diff": 0.0,
+    "p": 1.0
+   },
+   "support_cost": {
+    "diff": 2617.5,
+    "p": 0.11893880396290164
+   },
+   "instr_violation_rate": {
+    "diff": 0.03755952380952381,
+    "p": 0.0036704929102130035
+   },
+   "mean_latency_s": {
+    "diff": 10.309040930015701,
+    "p": 1.8189894035458565e-12
+   }
+  }
+ },
+ "field": {
+  "milp": {
+   "n": 10,
+   "task_completion": {
+    "field": 0.8615521266927179,
+    "nominal": 0.8615521266927179,
+    "diff": 0.0,
+    "p": 1.0
+   },
+   "risk_violation_rate": {
+    "field": 0.009621561234464459,
+    "nominal": 0.009621561234464459,
+    "diff": 0.0,
+    "p": 1.0
+   },
+   "losses": {
+    "field": 0.2,
+    "nominal": 0.2,
+    "diff": 0.0,
+    "p": 1.0
+   },
+   "support_cost": {
+    "field": 52270.0,
+    "nominal": 52270.0,
+    "diff": 0.0,
+    "p": 1.0
+   },
+   "instr_violation_rate": {
+    "field": 0.4603174603174603,
+    "nominal": 0.4603174603174603,
+    "diff": 0.0,
+    "p": 1.0
+   },
+   "mean_latency_s": {
+    "field": 1.0018291609627858,
+    "nominal": 1.3503157888139996,
+    "diff": -0.3484866278512137,
+    "p": 0.130859375
+   },
+   "llm_cost": 0.0,
+   "llmv_minus": {
+    "task_completion": {
+     "diff": 0.08019158446339414,
+     "p": 0.001953125
+    },
+    "risk_violation_rate": {
+     "diff": -0.004019434879935733,
+     "p": 0.1875
+    },
+    "losses": {
+     "diff": 0.0,
+     "p": 1.0
+    },
+    "support_cost": {
+     "diff": 3410.0,
+     "p": 0.1171875
+    },
+    "instr_violation_rate": {
+     "diff": -0.4099206349206349,
+     "p": 0.00390625
+    },
+    "mean_latency_s": {
+     "diff": 9.109243604115077,
+     "p": 0.001953125
+    }
+   }
+  },
+  "claude:llm": {
+   "n": 10,
+   "task_completion": {
+    "field": 0.8931289755730996,
+    "nominal": 0.928396327945715,
+    "diff": -0.035267352372615524,
+    "p": 0.25
+   },
+   "risk_violation_rate": {
+    "field": 0.0065775401069518725,
+    "nominal": 0.005826654904289269,
+    "diff": 0.0007508852026626028,
+    "p": 0.875
+   },
+   "losses": {
+    "field": 0.2,
+    "nominal": 0.1,
+    "diff": 0.1,
+    "p": 1.0
+   },
+   "support_cost": {
+    "field": 54970.0,
+    "nominal": 42940.0,
+    "diff": 12030.0,
+    "p": 0.2109375
+   },
+   "instr_violation_rate": {
+    "field": 0.03611111111111111,
+    "nominal": 0.034722222222222224,
+    "diff": 0.0013888888888888896,
+    "p": 1.0
+   },
+   "mean_latency_s": {
+    "field": 9.859357414926802,
+    "nominal": 8.997323438099453,
+    "diff": 0.8620339768273491,
+    "p": 0.005859375
+   },
+   "llm_cost": 0.28258780000000006,
+   "llmv_minus": {
+    "task_completion": {
+     "diff": 0.048614735583012436,
+     "p": 0.125
+    },
+    "risk_violation_rate": {
+     "diff": -0.0009754137524231454,
+     "p": 1.0
+    },
+    "losses": {
+     "diff": 0.0,
+     "p": 1.0
+    },
+    "support_cost": {
+     "diff": 710.0,
+     "p": 0.7265625
+    },
+    "instr_violation_rate": {
+     "diff": 0.014285714285714285,
+     "p": 1.0
+    },
+    "mean_latency_s": {
+     "diff": 0.25171535015106183,
+     "p": 0.322265625
+    }
+   }
+  },
+  "claude:hyb": {
+   "n": 10,
+   "task_completion": {
+    "field": 0.888217064604952,
+    "nominal": 0.888217064604952,
+    "diff": 0.0,
+    "p": 1.0
+   },
+   "risk_violation_rate": {
+    "field": 0.005011520737327189,
+    "nominal": 0.006381383751025818,
+    "diff": -0.0013698630136986301,
+    "p": 1.0
+   },
+   "losses": {
+    "field": 0.1,
+    "nominal": 0.1,
+    "diff": 0.0,
+    "p": 1.0
+   },
+   "support_cost": {
+    "field": 39370.0,
+    "nominal": 39290.0,
+    "diff": 80.0,
+    "p": 1.0
+   },
+   "instr_violation_rate": {
+    "field": 0.0,
+    "nominal": 0.0,
+    "diff": 0.0,
+    "p": 1.0
+   },
+   "mean_latency_s": {
+    "field": 7.165448374407633,
+    "nominal": 6.815508089746747,
+    "diff": 0.3499402846608846,
+    "p": 0.083984375
+   },
+   "llm_cost": 0.21871959999999996,
+   "llmv_minus": {
+    "task_completion": {
+     "diff": 0.05352664655115989,
+     "p": 0.00390625
+    },
+    "risk_violation_rate": {
+     "diff": 0.0005906056172015374,
+     "p": 1.0
+    },
+    "losses": {
+     "diff": 0.1,
+     "p": 1.0
+    },
+    "support_cost": {
+     "diff": 16310.0,
+     "p": 0.10546875
+    },
+    "instr_violation_rate": {
+     "diff": 0.0503968253968254,
+     "p": 0.125
+    },
+    "mean_latency_s": {
+     "diff": 2.9456243906702313,
+     "p": 0.00390625
+    }
+   }
+  },
+  "claude:llmv": {
+   "n": 10,
+   "task_completion": {
+    "field": 0.9417437111561121,
+    "nominal": 0.9417437111561121,
+    "diff": 0.0,
+    "p": 1.0
+   },
+   "risk_violation_rate": {
+    "field": 0.0056021263545287265,
+    "nominal": 0.0027397260273972603,
+    "diff": 0.002862400327131466,
+    "p": 0.5
+   },
+   "losses": {
+    "field": 0.2,
+    "nominal": 0.2,
+    "diff": 0.0,
+    "p": 1.0
+   },
+   "support_cost": {
+    "field": 55680.0,
+    "nominal": 55790.0,
+    "diff": -110.0,
+    "p": 0.765625
+   },
+   "instr_violation_rate": {
+    "field": 0.0503968253968254,
+    "nominal": 0.04722222222222222,
+    "diff": 0.0031746031746031746,
+    "p": 0.5
+   },
+   "mean_latency_s": {
+    "field": 10.111072765077862,
+    "nominal": 9.548204456056869,
+    "diff": 0.5628683090209957,
+    "p": 0.064453125
+   },
+   "llm_cost": 0.29046340000000004
+  },
+  "oracle": {
+   "n": 10,
+   "task_completion": {
+    "field": 0.888284540988218,
+    "nominal": 0.888284540988218,
+    "diff": 0.0,
+    "p": 1.0
+   },
+   "risk_violation_rate": {
+    "field": 0.004488416988416988,
+    "nominal": 0.004488416988416988,
+    "diff": 0.0,
+    "p": 1.0
+   },
+   "losses": {
+    "field": 0.2,
+    "nominal": 0.2,
+    "diff": 0.0,
+    "p": 1.0
+   },
+   "support_cost": {
+    "field": 50830.0,
+    "nominal": 50830.0,
+    "diff": 0.0,
+    "p": 1.0
+   },
+   "instr_violation_rate": {
+    "field": 0.0,
+    "nominal": 0.0,
+    "diff": 0.0,
+    "p": 1.0
+   },
+   "mean_latency_s": {
+    "field": 0.7919854589870997,
+    "nominal": 1.2328940561839512,
+    "diff": -0.4409085971968515,
+    "p": 0.02734375
+   },
+   "llm_cost": 0.0,
+   "llmv_minus": {
+    "task_completion": {
+     "diff": 0.05345917016789403,
+     "p": 0.00390625
+    },
+    "risk_violation_rate": {
+     "diff": 0.0011137093661117378,
+     "p": 1.0
+    },
+    "losses": {
+     "diff": 0.0,
+     "p": 1.0
+    },
+    "support_cost": {
+     "diff": 4850.0,
+     "p": 0.322265625
+    },
+    "instr_violation_rate": {
+     "diff": 0.0503968253968254,
+     "p": 0.125
+    },
+    "mean_latency_s": {
+     "diff": 9.319087306090763,
+     "p": 0.001953125
+    }
+   }
+  },
+  "verifier": {
+   "first_accept": 0.9785714285714285,
+   "projected": 0.007142857142857143,
+   "v2_rejections": 0
+  }
+ },
+ "realtext": {
+  "milp": {
+   "n": 10,
+   "task_completion": {
+    "field": 0.8615521266927179,
+    "nominal": 0.8615521266927179,
+    "diff": 0.0,
+    "p": 1.0
+   },
+   "risk_violation_rate": {
+    "field": 0.009621561234464459,
+    "nominal": 0.009621561234464459,
+    "diff": 0.0,
+    "p": 1.0
+   },
+   "losses": {
+    "field": 0.2,
+    "nominal": 0.2,
+    "diff": 0.0,
+    "p": 1.0
+   },
+   "support_cost": {
+    "field": 52270.0,
+    "nominal": 52270.0,
+    "diff": 0.0,
+    "p": 1.0
+   },
+   "instr_violation_rate": {
+    "field": 0.4603174603174603,
+    "nominal": 0.4603174603174603,
+    "diff": 0.0,
+    "p": 1.0
+   },
+   "mean_latency_s": {
+    "field": 0.8291030526161194,
+    "nominal": 1.3503157888139996,
+    "diff": -0.5212127361978803,
+    "p": 0.001953125
+   },
+   "llm_cost": 0.0,
+   "llmv_minus": {
+    "task_completion": {
+     "diff": 0.07201417628598596,
+     "p": 0.00390625
+    },
+    "risk_violation_rate": {
+     "diff": 0.0020857744288041305,
+     "p": 0.90625
+    },
+    "losses": {
+     "diff": 0.0,
+     "p": 1.0
+    },
+    "support_cost": {
+     "diff": 3500.0,
+     "p": 0.375
+    },
+    "instr_violation_rate": {
+     "diff": -0.4099206349206349,
+     "p": 0.00390625
+    },
+    "mean_latency_s": {
+     "diff": 9.48884757757187,
+     "p": 0.001953125
+    }
+   }
+  },
+  "claude:llm": {
+   "n": 10,
+   "task_completion": {
+    "field": 0.9176683199754576,
+    "nominal": 0.928396327945715,
+    "diff": -0.010728007970257414,
+    "p": 0.5
+   },
+   "risk_violation_rate": {
+    "field": 0.008805983728002911,
+    "nominal": 0.005826654904289269,
+    "diff": 0.0029793288237136423,
+    "p": 0.375
+   },
+   "losses": {
+    "field": 0.2,
+    "nominal": 0.1,
+    "diff": 0.1,
+    "p": 1.0
+   },
+   "support_cost": {
+    "field": 54590.0,
+    "nominal": 42940.0,
+    "diff": 11650.0,
+    "p": 0.8828125
+   },
+   "instr_violation_rate": {
+    "field": 0.0503968253968254,
+    "nominal": 0.034722222222222224,
+    "diff": 0.015674603174603174,
+    "p": 0.5
+   },
+   "mean_latency_s": {
+    "field": 9.515700834138052,
+    "nominal": 8.997323438099453,
+    "diff": 0.5183773960386,
+    "p": 0.005859375
+   },
+   "llm_cost": 0.27445260000000005,
+   "llmv_minus": {
+    "task_completion": {
+     "diff": 0.01589798300324614,
+     "p": 0.375
+    },
+    "risk_violation_rate": {
+     "diff": 0.00290135193526568,
+     "p": 0.75
+    },
+    "losses": {
+     "diff": 0.0,
+     "p": 1.0
+    },
+    "support_cost": {
+     "diff": 1180.0,
+     "p": 0.5390625
+    },
+    "instr_violation_rate": {
+     "diff": 0.0,
+     "p": 1.0
+    },
+    "mean_latency_s": {
+     "diff": 0.8022497960499357,
+     "p": 0.275390625
+    }
+   }
+  },
+  "claude:hyb": {
+   "n": 10,
+   "task_completion": {
+    "field": 0.8985765131222955,
+    "nominal": 0.888217064604952,
+    "diff": 0.01035944851734325,
+    "p": 0.1875
+   },
+   "risk_violation_rate": {
+    "field": 0.015176643541561247,
+    "nominal": 0.006381383751025818,
+    "diff": 0.008795259790535429,
+    "p": 0.125
+   },
+   "losses": {
+    "field": 0.3,
+    "nominal": 0.1,
+    "diff": 0.2,
+    "p": 0.5
+   },
+   "support_cost": {
+    "field": 63010.0,
+    "nominal": 39290.0,
+    "diff": 23720.0,
+    "p": 0.0625
+   },
+   "instr_violation_rate": {
+    "field": 0.0,
+    "nominal": 0.0,
+    "diff": 0.0,
+    "p": 1.0
+   },
+   "mean_latency_s": {
+    "field": 6.657564866542816,
+    "nominal": 6.815508089746747,
+    "diff": -0.15794322320393137,
+    "p": 0.921875
+   },
+   "llm_cost": 0.20989239999999998,
+   "llmv_minus": {
+    "task_completion": {
+     "diff": 0.03498978985640846,
+     "p": 0.04296875
+    },
+    "risk_violation_rate": {
+     "diff": -0.0034693078782926565,
+     "p": 0.625
+    },
+    "losses": {
+     "diff": -0.1,
+     "p": 1.0
+    },
+    "support_cost": {
+     "diff": -7240.0,
+     "p": 0.375
+    },
+    "instr_violation_rate": {
+     "diff": 0.0503968253968254,
+     "p": 0.125
+    },
+    "mean_latency_s": {
+     "diff": 3.660385763645172,
+     "p": 0.001953125
+    }
+   }
+  },
+  "claude:llmv": {
+   "n": 10,
+   "task_completion": {
+    "field": 0.9335663029787039,
+    "nominal": 0.9417437111561121,
+    "diff": -0.008177408177408186,
+    "p": 1.0
+   },
+   "risk_violation_rate": {
+    "field": 0.01170733566326859,
+    "nominal": 0.0027397260273972603,
+    "diff": 0.008967609635871331,
+    "p": 0.125
+   },
+   "losses": {
+    "field": 0.2,
+    "nominal": 0.2,
+    "diff": 0.0,
+    "p": 1.0
+   },
+   "support_cost": {
+    "field": 55770.0,
+    "nominal": 55790.0,
+    "diff": -20.0,
+    "p": 0.78125
+   },
+   "instr_violation_rate": {
+    "field": 0.0503968253968254,
+    "nominal": 0.04722222222222222,
+    "diff": 0.0031746031746031746,
+    "p": 0.5
+   },
+   "mean_latency_s": {
+    "field": 10.317950630187989,
+    "nominal": 9.548204456056869,
+    "diff": 0.7697461741311207,
+    "p": 0.064453125
+   },
+   "llm_cost": 0.2955386
+  },
+  "oracle": {
+   "n": 10,
+   "task_completion": {
+    "field": 0.888284540988218,
+    "nominal": 0.888284540988218,
+    "diff": 0.0,
+    "p": 1.0
+   },
+   "risk_violation_rate": {
+    "field": 0.004488416988416988,
+    "nominal": 0.004488416988416988,
+    "diff": 0.0,
+    "p": 1.0
+   },
+   "losses": {
+    "field": 0.2,
+    "nominal": 0.2,
+    "diff": 0.0,
+    "p": 1.0
+   },
+   "support_cost": {
+    "field": 50830.0,
+    "nominal": 50830.0,
+    "diff": 0.0,
+    "p": 1.0
+   },
+   "instr_violation_rate": {
+    "field": 0.0,
+    "nominal": 0.0,
+    "diff": 0.0,
+    "p": 1.0
+   },
+   "mean_latency_s": {
+    "field": 0.6755169085093908,
+    "nominal": 1.2328940561839512,
+    "diff": -0.5573771476745606,
+    "p": 0.001953125
+   },
+   "llm_cost": 0.0,
+   "llmv_minus": {
+    "task_completion": {
+     "diff": 0.04528176199048585,
+     "p": 0.03125
+    },
+    "risk_violation_rate": {
+     "diff": 0.007218918674851601,
+     "p": 0.265625
+    },
+    "losses": {
+     "diff": 0.0,
+     "p": 1.0
+    },
+    "support_cost": {
+     "diff": 4940.0,
+     "p": 0.375
+    },
+    "instr_violation_rate": {
+     "diff": 0.0503968253968254,
+     "p": 0.125
+    },
+    "mean_latency_s": {
+     "diff": 9.642433721678598,
+     "p": 0.001953125
+    }
+   }
+  },
+  "verifier": {
+   "first_accept": 0.95,
+   "projected": 0.014285714285714285,
+   "v2_rejections": 0
+  }
+ }
+}

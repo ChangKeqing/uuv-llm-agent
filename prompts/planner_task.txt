@@ -1,0 +1,12 @@
+Return ONLY one JSON object with these keys:
+{"assignments": {"V1": "<action>", ...one entry per live vehicle...},
+ "risk_flags": [{"vehicle": "V#", "type": "seal_leak|nav_fault|other_unavailable", "evidence": ["MSG-id", ...]}],
+ "info_updates": [{"type": "distance_increase", "sector": "A|B", "km": <number>, "days": [first, last], "evidence": ["MSG-id"]},
+                  {"type": "recovery_window_closed", "days": [day, ...], "evidence": ["MSG-id"]}],
+ "commitments": [{"type": "min_coverage", "sector": "A|B", "k": <int>, "days": [first, last], "evidence": ["MSG-id"]},
+                 {"type": "hold", "vehicle": "V#", "sector": "A|B", "until": <day>, "evidence": ["MSG-id"]},
+                 {"type": "swap_ban", "until": <day>, "soh_below": <number>, "evidence": ["MSG-id"]}],
+ "rationale": "<at most 40 words>"}
+risk_flags: vehicles that the messages indicate have an unrepaired seal leak or a navigation fault (cite the messages).
+info_updates: facts from messages that change distances or recovery windows. commitments: every operator
+instruction still in force, in typed form. Use empty lists when nothing applies.

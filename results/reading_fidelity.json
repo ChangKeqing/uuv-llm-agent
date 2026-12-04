@@ -1,0 +1,460 @@
+{
+ "overall": {
+  "claude:hyb": {
+   "flag": {
+    "precision": 1.0,
+    "recall": 0.8839779005524862,
+    "tp": 480,
+    "fp": 0,
+    "fn": 63
+   },
+   "comm": {
+    "precision": 0.8611111111111112,
+    "recall": 0.7812142038946163,
+    "tp": 682,
+    "fp": 110,
+    "fn": 191
+   },
+   "upd": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 60,
+    "fp": 0,
+    "fn": 0
+   }
+  },
+  "claude:llm": {
+   "flag": {
+    "precision": 1.0,
+    "recall": 0.800711743772242,
+    "tp": 225,
+    "fp": 0,
+    "fn": 56
+   },
+   "comm": {
+    "precision": 0.8783269961977186,
+    "recall": 0.7938144329896907,
+    "tp": 693,
+    "fp": 96,
+    "fn": 180
+   },
+   "upd": {
+    "precision": 1.0,
+    "recall": 0.6666666666666666,
+    "tp": 40,
+    "fp": 0,
+    "fn": 20
+   }
+  },
+  "claude:llmv": {
+   "flag": {
+    "precision": 1.0,
+    "recall": 0.9337539432176656,
+    "tp": 296,
+    "fp": 0,
+    "fn": 21
+   },
+   "comm": {
+    "precision": 0.8720379146919431,
+    "recall": 0.843069873997709,
+    "tp": 736,
+    "fp": 108,
+    "fn": 137
+   },
+   "upd": {
+    "precision": 1.0,
+    "recall": 0.95,
+    "tp": 57,
+    "fp": 0,
+    "fn": 3
+   }
+  },
+  "qwen:llm": {
+   "flag": {
+    "precision": 0.8723404255319149,
+    "recall": 0.6833333333333333,
+    "tp": 41,
+    "fp": 6,
+    "fn": 19
+   },
+   "comm": {
+    "precision": 0.4830508474576271,
+    "recall": 0.6333333333333333,
+    "tp": 57,
+    "fp": 61,
+    "fn": 33
+   },
+   "upd": {
+    "precision": 0.5,
+    "recall": 0.3333333333333333,
+    "tp": 2,
+    "fp": 2,
+    "fn": 4
+   }
+  },
+  "qwen:llmv": {
+   "flag": {
+    "precision": 0.8888888888888888,
+    "recall": 0.5656565656565656,
+    "tp": 56,
+    "fp": 7,
+    "fn": 43
+   },
+   "comm": {
+    "precision": 0.46296296296296297,
+    "recall": 0.5555555555555556,
+    "tp": 50,
+    "fp": 58,
+    "fn": 40
+   },
+   "upd": {
+    "precision": 0.75,
+    "recall": 0.5,
+    "tp": 3,
+    "fp": 1,
+    "fn": 3
+   }
+  }
+ },
+ "by_family": {
+  "claude:hyb|ambiguous": {
+   "comm_recall": 0.7615384615384615,
+   "flag_recall": 0.8851351351351351
+  },
+  "claude:hyb|nominal": {
+   "comm_recall": 0.8109452736318408,
+   "flag_recall": 0.907563025210084
+  },
+  "claude:hyb|stale": {
+   "comm_recall": 0.8442211055276382,
+   "flag_recall": 0.9
+  },
+  "claude:hyb|unseen": {
+   "comm_recall": 0.7183098591549296,
+   "flag_recall": 0.8686440677966102
+  },
+  "claude:llm|ambiguous": {
+   "comm_recall": 0.8884615384615384,
+   "flag_recall": 0.7735849056603774
+  },
+  "claude:llm|nominal": {
+   "comm_recall": 0.8208955223880597,
+   "flag_recall": 0.925
+  },
+  "claude:llm|stale": {
+   "comm_recall": 0.8241206030150754,
+   "flag_recall": 1.0
+  },
+  "claude:llm|unseen": {
+   "comm_recall": 0.6244131455399061,
+   "flag_recall": 0.7387387387387387
+  },
+  "claude:llmv|ambiguous": {
+   "comm_recall": 0.9461538461538461,
+   "flag_recall": 0.9439252336448598
+  },
+  "claude:llmv|nominal": {
+   "comm_recall": 0.835820895522388,
+   "flag_recall": 0.9574468085106383
+  },
+  "claude:llmv|stale": {
+   "comm_recall": 0.8492462311557789,
+   "flag_recall": 1.0
+  },
+  "claude:llmv|unseen": {
+   "comm_recall": 0.7183098591549296,
+   "flag_recall": 0.9064748201438849
+  },
+  "qwen:llm|ambiguous": {
+   "comm_recall": 0.5,
+   "flag_recall": 0.7727272727272727
+  },
+  "qwen:llm|nominal": {
+   "comm_recall": 0.6,
+   "flag_recall": 0.7222222222222222
+  },
+  "qwen:llm|stale": {
+   "comm_recall": 0.6842105263157895,
+   "flag_recall": 0.4
+  },
+  "qwen:llm|unseen": {
+   "comm_recall": 0.76,
+   "flag_recall": 0.6
+  },
+  "qwen:llmv|ambiguous": {
+   "comm_recall": 0.38461538461538464,
+   "flag_recall": 0.6
+  },
+  "qwen:llmv|nominal": {
+   "comm_recall": 0.55,
+   "flag_recall": 0.7222222222222222
+  },
+  "qwen:llmv|stale": {
+   "comm_recall": 0.631578947368421,
+   "flag_recall": 0.4
+  },
+  "qwen:llmv|unseen": {
+   "comm_recall": 0.68,
+   "flag_recall": 0.4878048780487805
+  }
+ },
+ "field": {
+  "claude:hyb": {
+   "flag": {
+    "precision": 1.0,
+    "recall": 0.940677966101695,
+    "tp": 111,
+    "fp": 0,
+    "fn": 7
+   },
+   "comm": {
+    "precision": 0.8608247422680413,
+    "recall": 0.8308457711442786,
+    "tp": 167,
+    "fp": 27,
+    "fn": 34
+   },
+   "upd": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0
+   }
+  },
+  "claude:llm": {
+   "flag": {
+    "precision": 0.9787234042553191,
+    "recall": 0.8214285714285714,
+    "tp": 46,
+    "fp": 1,
+    "fn": 10
+   },
+   "comm": {
+    "precision": 0.8702702702702703,
+    "recall": 0.8009950248756219,
+    "tp": 161,
+    "fp": 24,
+    "fn": 40
+   },
+   "upd": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0,
+    "fp": 1,
+    "fn": 0
+   }
+  },
+  "claude:llmv": {
+   "flag": {
+    "precision": 1.0,
+    "recall": 0.9230769230769231,
+    "tp": 36,
+    "fp": 0,
+    "fn": 3
+   },
+   "comm": {
+    "precision": 0.8535353535353535,
+    "recall": 0.8407960199004975,
+    "tp": 169,
+    "fp": 29,
+    "fn": 32
+   },
+   "upd": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0
+   }
+  }
+ },
+ "realtext": {
+  "claude:hyb": {
+   "flag": {
+    "precision": 1.0,
+    "recall": 0.5148514851485149,
+    "tp": 52,
+    "fp": 0,
+    "fn": 49
+   },
+   "comm": {
+    "precision": 0.8615384615384616,
+    "recall": 0.835820895522388,
+    "tp": 168,
+    "fp": 27,
+    "fn": 33
+   },
+   "upd": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0
+   }
+  },
+  "claude:llm": {
+   "flag": {
+    "precision": 1.0,
+    "recall": 0.44680851063829785,
+    "tp": 21,
+    "fp": 0,
+    "fn": 26
+   },
+   "comm": {
+    "precision": 0.8783068783068783,
+    "recall": 0.8258706467661692,
+    "tp": 166,
+    "fp": 23,
+    "fn": 35
+   },
+   "upd": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0
+   }
+  },
+  "claude:llmv": {
+   "flag": {
+    "precision": 1.0,
+    "recall": 0.4523809523809524,
+    "tp": 19,
+    "fp": 0,
+    "fn": 23
+   },
+   "comm": {
+    "precision": 0.868020304568528,
+    "recall": 0.8507462686567164,
+    "tp": 171,
+    "fp": 26,
+    "fn": 30
+   },
+   "upd": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0
+   }
+  }
+ },
+ "nominal": {
+  "claude:hyb": {
+   "flag": {
+    "precision": 1.0,
+    "recall": 0.907563025210084,
+    "tp": 108,
+    "fp": 0,
+    "fn": 11
+   },
+   "comm": {
+    "precision": 0.844559585492228,
+    "recall": 0.8109452736318408,
+    "tp": 163,
+    "fp": 30,
+    "fn": 38
+   },
+   "upd": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0
+   }
+  },
+  "claude:llm": {
+   "flag": {
+    "precision": 1.0,
+    "recall": 0.925,
+    "tp": 37,
+    "fp": 0,
+    "fn": 3
+   },
+   "comm": {
+    "precision": 0.8549222797927462,
+    "recall": 0.8208955223880597,
+    "tp": 165,
+    "fp": 28,
+    "fn": 36
+   },
+   "upd": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0
+   }
+  },
+  "claude:llmv": {
+   "flag": {
+    "precision": 1.0,
+    "recall": 0.9574468085106383,
+    "tp": 45,
+    "fp": 0,
+    "fn": 2
+   },
+   "comm": {
+    "precision": 0.84,
+    "recall": 0.835820895522388,
+    "tp": 168,
+    "fp": 32,
+    "fn": 33
+   },
+   "upd": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0
+   }
+  },
+  "qwen:llm": {
+   "flag": {
+    "precision": 0.8666666666666667,
+    "recall": 0.7222222222222222,
+    "tp": 13,
+    "fp": 2,
+    "fn": 5
+   },
+   "comm": {
+    "precision": 0.48,
+    "recall": 0.6,
+    "tp": 12,
+    "fp": 13,
+    "fn": 8
+   },
+   "upd": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0
+   }
+  },
+  "qwen:llmv": {
+   "flag": {
+    "precision": 0.8125,
+    "recall": 0.7222222222222222,
+    "tp": 13,
+    "fp": 3,
+    "fn": 5
+   },
+   "comm": {
+    "precision": 0.4583333333333333,
+    "recall": 0.55,
+    "tp": 11,
+    "fp": 13,
+    "fn": 9
+   },
+   "upd": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0
+   }
+  }
+ }
+}

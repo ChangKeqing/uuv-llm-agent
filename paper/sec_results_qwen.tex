@@ -1,0 +1,14 @@
+\subsection{Open-weight model}\label{sec:qwen}
+We evaluated the open-weight Qwen3.5-4B with the same prompts, verifier and scenarios on one seed per family (seed 0; four scenarios, 56 decisions per arm). \Cref{tab:qwen} compares it with the other methods on the same four scenarios. The sample is small, so we make no claims of significance.
+
+\begin{table}[t]
+\centering
+\caption{Open-weight model on the four seed-0 scenarios (one per family), with the other methods on the same scenarios for reference. Means over four deployments.}
+\label{tab:qwen}
+\small
+\input{tab_qwen.tex}
+\end{table}
+
+The verifier matters a great deal for the small model but does not make it competitive. Without the verifier, Qwen flew 18.8\% of its sorties above the risk limit and lost 4.0 vehicles per deployment, seven of them in the unseen-event scenario alone. With the verifier, the figures fell to 11.7\% and 1.0, and support cost fell from USD~500\,000 to USD~139\,000 per deployment. Against the MILP on the same scenarios, Qwen + verifier lost as many vehicles (1.0 per deployment), cost slightly less, and violated no operator instruction (MILP: 37.5\%). It completed less of the mission (70.9\% against 77.5\%), however, and flew more sorties above the limit (11.7\% against 6.3\%). On these scenarios, only the Claude arms and the oracle-reading MILP stayed below the 5\% limit.
+
+The verifier diagnostics explain the outcome (\cref{fig:verifier}). Only 19.6\% of Qwen's first proposals were accepted, the loop used 2.3 calls per decision, and 41\% of decisions ended in the safe projection. The evidence check rejected 30 claims, for example a leak flag that cited a sensor field instead of a message, or cited a message that does not mention the vehicle. Fabricated claims therefore never entered the belief. The remaining risk came from the opposite failure, \emph{omitted} claims. All four Qwen + verifier losses were floods of vehicles whose leaks had been reported in the message log but were not flagged on the day of the fatal sortie. In the nominal scenario, for example, the model flagged V4's leak on days 0--2 with correct citations and then dropped the flag from its day-3 plan; the verifier, which checks the claims that are made, saw no leak evidence and admitted the sortie, whose true loss probability was 0.25. Leak-flag recall was 0.57--0.68 for Qwen against 0.80--0.93 for Claude. Ten of Qwen's 216 calls also hit the 700-token output limit. Its latency of 122--291\,s per decision on two CPU cores reflects the hardware, not the method.

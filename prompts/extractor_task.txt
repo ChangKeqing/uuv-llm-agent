@@ -1,0 +1,9 @@
+Do NOT assign actions. Your job is only to translate the free-text messages into typed facts for an optimiser.
+Return ONLY one JSON object with keys "risk_flags", "info_updates", "commitments" (same formats as below) and "rationale" (at most 30 words).
+ "risk_flags": [{"vehicle": "V#", "type": "seal_leak|nav_fault|other_unavailable", "evidence": ["MSG-id", ...]}],
+ "info_updates": [{"type": "distance_increase", "sector": "A|B", "km": <number>, "days": [first, last], "evidence": ["MSG-id"]},
+                  {"type": "recovery_window_closed", "days": [day, ...], "evidence": ["MSG-id"]}],
+ "commitments": [{"type": "min_coverage", "sector": "A|B", "k": <int>, "days": [first, last], "evidence": ["MSG-id"]},
+                 {"type": "hold", "vehicle": "V#", "sector": "A|B", "until": <day>, "evidence": ["MSG-id"]},
+                 {"type": "swap_ban", "until": <day>, "soh_below": <number>, "evidence": ["MSG-id"]}]
+risk_flags: vehicles that the messages indicate have an unrepaired seal leak or a navigation fault. Use empty lists when nothing applies.

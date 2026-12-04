@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{The same 10 nominal scenarios (identical latent events and random numbers) with three kinds of message text: templated (T), field-style wording (F) and real work-order sentences as the body of every vehicle note (R). Flag recall: share of leak and fault indications in force that the LLM reported. $p$: Wilcoxon signed-rank test on completion against templated text. MILP and oracle-reading MILP do not read the text.}
+\label{tab:field}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccccccccccc}
+\toprule
+ & \multicolumn{5}{c}{Completion (\%)} & \multicolumn{3}{c}{Viol.\ (\%)} & \multicolumn{3}{c}{Flag recall} \\
+\cmidrule(lr){2-6} \cmidrule(lr){7-9} \cmidrule(lr){10-12}
+Method & T & F & $p$ & R & $p$ & T & F & R & T & F & R \\
+\midrule
+MILP (structured only) & 86.2 & 86.2 & -- & 86.2 & -- & 0.96 & 0.96 & 0.96 & -- & -- & -- \\
+Pure LLM & 92.8 & 89.3 & 0.250 & 91.8 & 0.500 & 0.58 & 0.66 & 0.88 & 0.93 & 0.82 & 0.45 \\
+LLM extractor + MILP & 88.8 & 88.8 & 1.000 & 89.9 & 0.188 & 0.64 & 0.50 & 1.52 & 0.91 & 0.94 & 0.51 \\
+LLM + verifier & 94.2 & 94.2 & 1.000 & 93.4 & 1.000 & 0.27 & 0.56 & 1.17 & 0.96 & 0.92 & 0.45 \\
+Oracle-reading MILP & 88.8 & 88.8 & -- & 88.8 & -- & 0.45 & 0.45 & 0.45 & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

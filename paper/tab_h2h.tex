@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Paired differences, LLM + verifier minus each other method, on the same 40 scenarios (Claude Sonnet~5.5 for all LLM arms). $p$: Wilcoxon signed-rank test. pp = percentage points. Negative differences are improvements except for task completion.}
+\label{tab:h2h}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{vs.\ MILP} & \multicolumn{2}{c}{vs.\ Pure LLM} & \multicolumn{2}{c}{vs.\ Extractor + MILP} & \multicolumn{2}{c}{vs.\ Oracle-reading MILP} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+Metric & $\Delta$ & $p$ & $\Delta$ & $p$ & $\Delta$ & $p$ & $\Delta$ & $p$ \\
+\midrule
+Task completion (pp) & +6.4 & $<$0.001 & +4.0 & 0.005 & +3.3 & $<$0.001 & +3.0 & $<$0.001 \\
+Sorties above limit (pp) & $-$3.39 & $<$0.001 & $-$1.65 & $<$0.001 & $-$0.72 & 0.005 & $-$0.28 & 0.242 \\
+Losses per deployment & $-$0.57 & 0.004 & $-$0.17 & 0.189 & $-$0.05 & 0.585 & +0.00 & 1.000 \\
+Support cost (k\$) & $-$67.1 & 0.027 & $-$18.9 & 0.898 & $-$3.5 & 0.259 & +2.6 & 0.119 \\
+Instruction violations (pp) & $-$32.6 & $<$0.001 & +2.2 & 0.061 & $-$2.7 & 0.496 & +3.8 & 0.004 \\
+Latency (s) & +10.1 & $<$0.001 & +2.0 & $<$0.001 & +4.4 & $<$0.001 & +10.3 & $<$0.001 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,5 @@
+The risk verifier did not accept your plan. Findings:
+{issues}
+Verifier loss-probability estimates for your deployments: {report}
+Revise the plan so that every finding is resolved (you may also correct your risk_flags, info_updates or commitments).
+Return the full JSON object again, same format.

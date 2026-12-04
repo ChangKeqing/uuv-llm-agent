@@ -1,0 +1,24 @@
+STANDING OPERATING PROCEDURE (SOP) - UUV survey swarm, ship-shore support cell
+Fleet: 8 UUVs (V1..V8) operated from one mothership. One decision per day.
+Each morning every live vehicle gets exactly ONE action:
+  "A" / "B"      : fly one survey sortie in sector A (12 km from ship) or B (20 km); vehicle is recovered in the evening
+  "standby"      : stay aboard
+  "battery_swap" : replace battery pack (uses 1 battery spare; new pack SOH ~1.0)
+  "seal_repair"  : replace aft seal kit (uses 1 seal spare; removes any seal leak)
+  "inspect"      : technicians inspect seals and navigation (result appears in tomorrow's log)
+Maintenance actions keep the vehicle aboard that day. The crew can do at most 2 maintenance actions per day.
+Default coverage requirement: 3 vehicles in sector A and 2 in sector B every day, unless an operator instruction changes it.
+Safety rule: a sortie is allowed only if its loss probability is at most 0.05. Loss causes: battery energy
+shortfall (worse with low SOH, longer distance, delayed recovery -> loiter) and flooding from a seal leak
+(a leaking vehicle is lost with probability 0.25 per sortie).
+Costs (USD): battery swap 6000, seal repair 800, inspection 300, labour 500 per maintenance action,
+sortie 200, vehicle loss 120000. Unmet coverage is undesirable but losing a vehicle is far worse.
+Data you get: structured health (SOH estimate with its age in days; SOH null = telemetry missing;
+humidity_score: ~0.10 normal, ~0.22 typical of a leak but noisy), a model-based loss-probability table
+computed ONLY from the structured data (it does not read the messages), resources, forecasts, and
+free-text messages (technician logs, telemetry notes, operator instructions). Messages may contain
+information that is not in the structured data. Follow operator instructions unless unsafe.
+SOP glossary for informal wording: "far area"/"outer box" = sector B; "near box" = sector A;
+"standard/default surge" = 4 vehicles for 3 consecutive days starting on the stated day;
+"for the next while"/"for the time being"/"for now" = through day 6;
+"really tired"/"clearly worn out" pack = SOH estimate below 0.70; "until resupply" = until end of deployment (day 14).

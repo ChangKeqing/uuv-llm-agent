@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Actions and losses by cause per 14-day deployment, averaged over the 40 scenarios (LLM arms: Claude Sonnet~5.5).}
+\label{tab:actions}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{6}{c}{Actions per deployment} & \multicolumn{2}{c}{Losses by cause} \\
+\cmidrule(lr){2-7} \cmidrule(lr){8-9}
+Method & Sector A & Sector B & Standby & Inspect & Seal rep. & Pack swap & Flooding & Energy \\
+\midrule
+MILP (structured only) & 38.15 & 23.15 & 30.07 & 14.40 & 2.02 & 0.03 & 0.23 & 0.50 \\
+Pure LLM & 35.17 & 27.52 & 36.33 & 7.33 & 2.27 & 0.78 & 0.07 & 0.25 \\
+LLM extractor + MILP & 38.33 & 24.65 & 32.65 & 13.38 & 2.10 & 0.00 & 0.17 & 0.03 \\
+LLM + verifier & 37.62 & 27.90 & 33.85 & 8.32 & 2.33 & 0.88 & 0.10 & 0.05 \\
+Oracle-reading MILP & 38.33 & 24.77 & 32.90 & 13.18 & 2.08 & 0.00 & 0.12 & 0.03 \\
+\bottomrule
+\end{tabular}
+\end{table}

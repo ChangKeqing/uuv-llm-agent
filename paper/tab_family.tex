@@ -1,0 +1,37 @@
+\begin{tabular}{llcccc}
+\toprule
+Family & Method & Completion (\%) & Risk viol.\ (\%) & Losses / ep. & Instr.\ viol.\ (\%) \\
+\midrule
+Nominal & MILP (structured only) & 86.2 & 1.0 & 0.20 & 46.0 \\
+ & Pure LLM (Claude) & 92.8 & 0.6 & 0.10 & 3.5 \\
+ & LLM + verifier (Claude) & 94.2 & 0.3 & 0.20 & 4.7 \\
+ & LLM extractor + MILP (Claude) & 88.8 & 0.6 & 0.10 & 0.0 \\
+ & Oracle-reading MILP & 88.8 & 0.4 & 0.20 & 0.0 \\
+ & Pure LLM (Qwen) & 90.8 & 11.1 & 2.00 & 0.0 \\
+ & LLM + verifier (Qwen) & 80.3 & 8.1 & 1.00 & 0.0 \\
+\midrule
+Stale / missing & MILP (structured only) & 83.2 & 1.4 & 0.20 & 46.3 \\
+ & Pure LLM (Claude) & 87.7 & 0.2 & 0.00 & 1.0 \\
+ & LLM + verifier (Claude) & 89.7 & 0.1 & 0.10 & 4.1 \\
+ & LLM extractor + MILP (Claude) & 87.0 & 1.1 & 0.20 & 0.0 \\
+ & Oracle-reading MILP & 86.8 & 0.9 & 0.20 & 0.0 \\
+ & Pure LLM (Qwen) & 82.1 & 6.9 & 2.00 & 0.0 \\
+ & LLM + verifier (Qwen) & 75.6 & 5.2 & 1.00 & 0.0 \\
+\midrule
+Unseen events & MILP (structured only) & 68.9 & 10.5 & 2.10 & 28.6 \\
+ & Pure LLM (Claude) & 67.0 & 6.0 & 1.00 & 1.7 \\
+ & LLM + verifier (Claude) & 72.9 & 0.6 & 0.10 & 3.7 \\
+ & LLM extractor + MILP (Claude) & 70.9 & 1.3 & 0.20 & 0.0 \\
+ & Oracle-reading MILP & 72.4 & 0.5 & 0.10 & 0.0 \\
+ & Pure LLM (Qwen) & 66.2 & 30.8 & 7.00 & 0.0 \\
+ & LLM + verifier (Qwen) & 59.5 & 17.0 & 1.00 & 0.0 \\
+\midrule
+Ambiguous & MILP (structured only) & 80.9 & 2.3 & 0.40 & 24.3 \\
+ & Pure LLM (Claude) & 81.2 & 1.5 & 0.20 & 0.0 \\
+ & LLM + verifier (Claude) & 88.0 & 0.6 & 0.20 & 2.5 \\
+ & LLM extractor + MILP (Claude) & 85.0 & 1.5 & 0.30 & 25.7 \\
+ & Oracle-reading MILP & 84.7 & 0.8 & 0.10 & 0.0 \\
+ & Pure LLM (Qwen) & 67.1 & 26.2 & 5.00 & 0.0 \\
+ & LLM + verifier (Qwen) & 68.4 & 16.7 & 1.00 & 0.0 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,63 @@
+\appendix
+\section{Proofs}\label{app:proofs}
+
+Throughout, fix a day $t$, the observation $\mathcal{I}_t$, and a deployment $(i,s)$. Let $B$ be the verifier's belief over $h_i$, $g_B:[0,1]\to[0,1]$ the conditional loss probability \eqref{eq:g} under the parameters of $B$, and $p_B=\mathbb{E}_{h\sim B}[g_B(h)]$ the belief-model loss probability.
+
+\begin{lemma}[Monotone tightening]\label{lem:mono}
+Let $B'$ be the belief after admitting any set of claims that pass the evidence check V2. Then $p_{B'}\ge p_B$ for every deployment, and every vehicle declared unusable in $B$ is unusable in $B'$. Consequently the set of plans that pass V4--V5 under $B'$ is contained in the set that passes V4--V5 under $B$.
+\end{lemma}
+\begin{proof}
+Admitted claims act on four parameters only. (i) A leak flag sets $q_i'=\max(q_i,q^\star)\ge q_i$; $g$ in \eqref{eq:g} is non-decreasing in $q_i$ because $1-q_ip_f$ is non-increasing and $1-p_E\ge0$. (ii) A distance update with $\Delta\ge0$ (negative values are rejected by V2) increases $\mu_s$; $\bar\Phi(\ln(x/\mu_s)/\sigma_E)$ is increasing in $\mu_s$ for every $x>0$, so $p_E$ and hence $g$ do not decrease. (iii) A window closure sets $\pi_t'=1\ge\pi_t$. Because $hE_0-E_\ell<hE_0$ and $\bar\Phi$ is decreasing, the second term of $p_E$ is at least the first, and raising $\pi_t$ moves weight of the convex combination onto the larger term. (iv) A navigation or unavailability flag only adds vehicles to the unusable set. No claim changes the SOH belief $B$ itself. Since $g_{B'}(h)\ge g_B(h)$ pointwise, $p_{B'}\ge p_B$, and the Monte-Carlo estimate computed with common random numbers satisfies $\hat p_{B'}\ge\hat p_B$ sample by sample, so $\bar p_{B'}\ge\bar p_B$ and V4 is weakly harder to pass. V5 is harder because the unusable set grows.
+\end{proof}
+
+\Cref{lem:mono} is the formal content of ``verifiable'': whatever the LLM writes, its text can only remove deployments from the admissible set defined by the structured data. It cannot talk the verifier into a deployment that the structured data would forbid.
+
+\begin{proposition}[Statistical soundness of acceptance]\label{prop:sound}
+Let $h^{(1)},\dots,h^{(M)}$ be i.i.d.\ draws from $B$ and $\bar p$ as in \eqref{eq:ucb}. Then
+\[
+\Pr\bigl[\text{V4 accepts }(i,s)\ \text{and}\ p_B>\varepsilon\bigr]\le\beta .
+\]
+If a plan deploys $k$ vehicles, the probability that it is accepted while any of them violates the belief-model chance constraint is at most $k\beta\le N\beta$.
+\end{proposition}
+\begin{proof}
+The summands $g_B(h^{(m)})\in[0,1]$ are i.i.d.\ with mean $p_B$. Hoeffding's inequality \citep{hoeffding1963} gives $\Pr[\hat p\le p_B-\eta]\le\exp(-2M\eta^2)$. With $\eta=\sqrt{\ln(1/\beta)/(2M)}$ the right side equals $\beta$. Acceptance requires $\hat p+\eta\le\varepsilon$; if in addition $p_B>\varepsilon$, then $\hat p<p_B-\eta$, an event of probability at most $\beta$. The multi-vehicle statement follows from the union bound.
+\end{proof}
+
+\begin{proposition}[Termination and guaranteed admissibility of executed plans]\label{prop:term}
+Algorithm~\ref{alg:verify} makes at most $R+1$ LLM calls per epoch, and every executed plan satisfies the hard constraints V1, V3 and the admissibility checks V4--V5 with respect to the accepted claims.
+\end{proposition}
+\begin{proof}
+The loop runs over $r=0,\dots,R$ and calls the LLM at most once per iteration before the last, so at most $R+1$ calls are made. If the loop returns an accepted plan, all checks have passed. Otherwise the projection $\Pi$ processes vehicles one by one: invalid actions are replaced by \texttt{standby} (V1); a maintenance action is kept only while crew and spare counters remain non-negative (V3); a deployment is kept only if the launch window is open, the vehicle is not flagged unusable and $\bar p\le\varepsilon$ (V4--V5). \texttt{standby} is always feasible, so $\Pi$ returns a plan satisfying V1, V3--V5.
+\end{proof}
+
+\begin{corollary}[Expected losses]\label{cor:loss}
+Suppose the belief model is correctly specified for the information it encodes, i.e.\ conditional on $\mathcal{I}_t$ and the admitted claims, the true sortie loss probability of $(i,s)$ equals $p_{B'}$. Then the expected number of losses on day $t$ under Algorithm~\ref{alg:verify} is at most $(\varepsilon+\beta)\,k_t$, where $k_t$ is the number of deployments.
+\end{corollary}
+\begin{proof}
+For each executed deployment, either $p_{B'}\le\varepsilon$, or the event of Proposition~\ref{prop:sound} occurred (probability $\le\beta$) in which case the loss probability is at most $1$. Hence each contributes at most $\varepsilon+\beta$ to the expected loss count; sum over $k_t$ deployments.
+\end{proof}
+
+\paragraph{What the guarantees do not cover}
+The corollary is conditional on correct specification. Losses beyond this bound can come from (a) latent faults that no message or sensor reveals, (b) facts that are present in the text but that the planner fails to flag (the verifier cannot detect an omission, only check what was claimed), and (c) model error in the degradation and energy models. The experiments measure the realised violation rate against the simulator's ground truth in order to quantify (a)--(c).
+
+\section{Supplementary results}\label{app:supp}
+
+\begin{table}[h]
+\centering
+\caption{Reading fidelity: typed facts produced by each LLM arm compared with a perfect reading of the visible messages, over all decisions (only facts still in force are scored). P: precision; R: recall.}
+\label{tab:fidelity}
+\small
+\input{tab_fidelity_body.tex}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Results by scenario family: means over 10 seeds (Qwen3.5-4B rows: one seed).}
+\label{tab:family}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tab_family.tex}
+\end{table}
+
+\input{tab_milpv.tex}
+Adding the inspection action (\cref{sec:baselines}) makes the pure-optimisation baseline safer: it lowers the rate of sorties above the limit from 5.4\% to 3.8\% and losses from 1.03 to 0.73 per deployment, without changing completion (\cref{tab:milpv}). Instruction violations rise because the MILP, which cannot read the operator's hold instruction, also inspects the held vehicle. All results in the main text use the version with inspection; the earlier runs are released with the code.

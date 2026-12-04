@@ -1,0 +1,74 @@
+\section{Results}\label{sec:results}
+
+\subsection{Overall comparison}
+\Cref{tab:main} summarises the 40 paired scenarios and \cref{fig:overview} places each method in the plane of risk and mission performance. The MILP, which reads only structured data and the structured inspection records, fills 79.8\% of the required coverage, flies 3.8\% of its sorties above the risk limit and loses 0.73 vehicles per 14-day deployment on average. Every method that reads the messages does better on all safety and cost metrics, so a large share of the decision-relevant information in this problem is carried by the free text.
+
+LLM + verifier (Claude) has the highest task completion (86.2\%) and the lowest rate of sorties above the limit (0.40\%), loses 0.15 vehicles per deployment, and costs USD~46\,000 per deployment against USD~114\,000 for the MILP. All five operational differences from the MILP are significant in paired tests ($p<0.001$ for completion, risky sorties and instruction violations, $p=0.004$ for losses and $p=0.03$ for cost; \cref{tab:h2h}). The price is latency, 11.5\,s per daily decision against 1.4\,s, and USD~0.32 of API usage per 14-day deployment. Neither matters for a once-a-day support decision; for a faster decision loop, latency would be the first constraint.
+
+\begin{table}[t]
+\centering
+\caption{Main results over 40 paired scenarios (4 families $\times$ 10 seeds): mean with 95\% confidence interval below. Lower is better in every column except completion. The oracle-reading MILP is a reference, not an implementable method. Viol.: sorties above the risk limit; Instr.: instruction violations; Lat.: latency per daily decision.}
+\label{tab:main}
+\small
+\setlength{\tabcolsep}{5pt}
+\input{tab_main.tex}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figs/overview.pdf}
+\caption{Mission performance against risk for the five methods evaluated on all 40 scenarios (LLM arms: Claude Sonnet~5.5). Markers show means; bars show 95\% confidence intervals. The shaded region lies beyond the per-sortie risk limit $\eps=5\%$.}
+\label{fig:overview}
+\end{figure}
+
+\input{tab_h2h.tex}
+
+\subsection{Where the gain comes from}\label{sec:increment}
+The experimental design separates three sources of value.
+
+\paragraph{Information in the text}
+Giving the MILP a \emph{perfect} typed reading of the messages (oracle-reading MILP) raises completion from 79.8\% to 83.2\%, cuts the rate of sorties above the limit from 3.8\% to 0.7\%, and reduces losses from 0.73 to 0.15 per deployment. Any method that reads the messages competently inherits this gain, which is the largest single effect in the study.
+
+\paragraph{The LLM as a reader only}
+When the LLM only translates messages into typed facts for the MILP (extractor + MILP), it recovers most but not all of this value: 82.9\% completion, 1.1\% of sorties above the limit and 0.20 losses per deployment. Its reading explains the gap (\cref{fig:verifier}b; full precision and recall in \cref{tab:fidelity}). The extractor misses about one in eight leak indications (recall 0.88) and more than one in five operator commitments (recall 0.78). A missed leak leaves the MILP with only the humidity score, which its own inspections can partly compensate for. Leak flags were never fabricated, by contrast: their precision is 1.00 for every Claude arm, and on templated text the evidence check (V2) did not have to reject a single Claude claim in 1\,680 decision epochs.
+
+\paragraph{The LLM as decision maker under a verifier}
+LLM + verifier outperforms the extractor ablation by 3.3 points of completion ($p<0.001$) and 0.7 points of risky sorties ($p=0.005$); the differences in losses and cost are not significant ($p=0.58$ and $0.26$). It also exceeds the oracle-reading MILP in completion by 3.0 points ($p<0.001$), with the same losses (0.15 per deployment) and a statistically indistinguishable rate of risky sorties ($p=0.24$), but with more instruction violations (3.8\% against 0\%, $p=0.004$). This gain is not an information effect, since the oracle reads every message perfectly, and it is not due to inspections: the MILP-based arms inspect more often than the LLM (13--14 against 8.3 times per deployment; \cref{tab:actions}). It comes from the operating point. The completion difference to the oracle is almost entirely explained by the number of sorties flown (correlation 0.99 across scenarios; 2.4 extra sorties per deployment). By construction, the MILP keeps an admissible vehicle aboard whenever its expected loss cost exceeds the coverage-shortfall penalty, i.e.\ above an estimated loss probability of $3\,000/120\,000=2.5\%$, and it never swaps a battery whose cost exceeds the coverage it buys. The LLM, following the SOP's priority on coverage, flies admissible vehicles up to the limit and swaps 0.9 packs per deployment. Both stay within the same risk limit; the MILP's choice reflects the cost weights that we, as modellers, gave it. A second mechanism is that the verifier's feedback improves the LLM's \emph{reading}. Compared with the pure LLM, recall of leak flags rises from 0.80 to 0.93 and recall of distance and recovery-window updates from 0.67 to 0.95. A revision request that quantifies the loss probability of a specific deployment prompts the model to re-examine the messages about that vehicle.
+
+\input{tab_actions.tex}
+
+\subsection{Role of the verifier}
+Without the verifier, the same LLM flies 2.05\% of its sorties above the risk limit and loses 0.33 vehicles per deployment; with it, 0.40\% and 0.15. Most of the avoided losses are energy shortfalls: the pure LLM lost 10 vehicles to energy shortfall over the 40 deployments, LLM + verifier 2. \Cref{fig:verifier}a shows how the loop ended. The verifier accepted 86.6\% of first proposals, asked for revision of 7.7\% and rejected 5.7\% outright, mostly for malformed JSON or invalid action names (check V1). The first-round findings concerned the chance constraint (V4) 50 times, the schema (V1) 32 times and consistency with the planner's own commitments (V6) 16 times. Within the budget of two revisions, 9.6\% of decisions ended in an accepted revised plan and 3.8\% in the safe projection; on average the loop used 1.19 LLM calls per decision. Run in shadow mode on the pure LLM's outputs, the verifier would have flagged 13.6\% of them.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figs/verifier_reading.pdf}
+\caption{(a) How the verification loop ended, as a share of all daily decisions (560 for Claude Sonnet~5.5, 56 for Qwen3.5-4B). (b) Recall of the typed facts produced by each LLM arm against a perfect reading of the visible messages; filled markers Claude, hollow markers Qwen3.5-4B (pure LLM and LLM + verifier only).}
+\label{fig:verifier}
+\end{figure}
+
+The verifier also has a mission cost. It raises the instruction-violation rate from 1.5\% (pure LLM) to 3.8\% ($p=0.06$). When a held vehicle fails the conservative chance-constraint bound, the plan is revised or projected so that the vehicle stays aboard, including cases in which its true risk was acceptable, and our scoring counts these as violations. Trading compliance for safety is the intended direction, but the cost is measurable.
+
+\subsection{Robustness across scenario families}
+\Cref{fig:family} breaks the results down by scenario family (numbers in \cref{tab:family}). The benefit is largest for unseen event types, where the mothership diversion, the squall and the navigation fault exist only in text. There, the MILP flies 10.5\% of its sorties above the limit and loses 2.1 vehicles per deployment; the pure LLM 6.0\% and 1.0; LLM + verifier 0.6\% and 0.1. This is also where the verifier helps most: the pure LLM misses a third of the distance and window updates, whereas under revision requests it reports almost all of them, and the verifier then recomputes the loss probability with the admitted 14\,km diversion. With stale or missing telemetry, all reading methods perform alike (completion 86.8--89.7\%), because the belief model widens the SOH uncertainty identically for every method. With ambiguous instructions, LLM + verifier has the highest completion (88.0\%) and applies the SOP glossary more consistently than the extractor ablation: it violates 2.5\% of instruction-relevant decisions against 25.7\%, with commitment recall 0.95 against 0.76.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/results_family.pdf}
+\caption{Results by scenario family: (a) task completion, (b) sorties above the risk limit, with the limit $\eps$ dashed, and (c) vehicle losses per deployment. Markers show means over 10 seeds and bars 95\% confidence intervals; LLM arms use Claude Sonnet~5.5.}
+\label{fig:family}
+\end{figure}
+
+\subsection{Realistic maintenance text}\label{sec:field}
+Templated messages are cleaner than real maintenance records. \Cref{tab:field} replays the 10 nominal scenarios with every human-written message rewritten in the style of the MaintNorm work orders, together with real distractor work orders (\cref{sec:env}). The latent events and random numbers are identical, so any difference is caused by the wording alone. LLM + verifier is unaffected: its completion is 94.2\% with both kinds of text, its leak-flag recall changes from 0.96 to 0.92, and it accepted 97.9\% of first proposals. The extractor is also unaffected (completion 88.8\% in both cases). The pure LLM is the most sensitive arm. Its completion falls from 92.8\% to 89.3\%, its leak-flag recall from 0.93 to 0.82, and it produced its only false leak flag in the study, although with 10 scenarios the completion difference is not significant ($p=0.25$). On field-style text, LLM + verifier exceeds the MILP by 8.0 points of completion ($p=0.002$).
+
+Real-sentence text is a harder test (column R of \cref{tab:field}). Here every Claude arm reports only about half of the leak indications: flag recall falls to 0.45 for the pure LLM and for LLM + verifier and to 0.51 for the extractor, against 0.91--0.96 on templated text. No arm raised a false leak flag (precision 1.00). Real reports such as \emph{oil leak in top rear compartment} or \emph{Pump servo line crimps weeping}, written for mining machines, are often not read as evidence of an unrepaired seal leak on an underwater vehicle. This reading is defensible, but it is the omission failure described above, and the verifier cannot detect it. The operational effect was small on these scenarios: LLM + verifier completed 93.4\% of the coverage (94.2\% with templated text) with the same 0.2 losses per deployment, and its rate of sorties above the limit rose from 0.27\% to 1.17\% ($p=0.13$), still well below the 5\% limit. The belief model's humidity evidence and the planner's inspections caught most of what the text reading missed. LLM + verifier still exceeded the MILP by 7.2 points of completion ($p=0.004$), at the same risk ($p=0.91$). The result also identifies the limit of this test: a leak that leaves no humidity trace and is reported only in unfamiliar wording would now go unprotected.
+
+The field run also exposed a weakness of the verifier itself. In a first run, the evidence check's normaliser did not map the identifier form \emph{\#5} to \emph{V5}, so V2 rejected five true leak claims of LLM + verifier and seven of the extractor, all citing messages such as ``\#5 post-dive: condensation/moisture INSIDE tail cone''. Because rejected claims cannot tighten the belief, these errors weakened protection rather than creating risk, and they did not materially change the outcome on these scenarios (completion 94.3\% before the fix). We corrected the normaliser and reran the two affected arms (results in \cref{tab:field}); both runs are released. The episode shows that a citation check is only as reliable as its matching of real-world surface forms, which have to be tested against real text.
+
+\input{tab_field.tex}
+
+\subsection{Run-to-run variability}\label{sec:variability}
+Because the API does not expose a temperature setting for this model, we ran the LLM + verifier arm three times on 20 scenarios. The standard deviation within a scenario is 1.2 points of completion, 0.36 points of risky sorties and 0.03 losses per deployment, against standard deviations across scenarios of 10.5 points, 0.86 points and 0.43 losses. The conclusions therefore do not depend on a particular sample of model outputs.
+
+\input{sec_results_qwen.tex}

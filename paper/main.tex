@@ -1,0 +1,93 @@
+% Build:  pdflatex main  -> clean single-spaced preprint
+%         pdflatex "\def\REVIEW{}\input{main}"  -> double-spaced, line-numbered submission version
+\ifdefined\REVIEW
+  \documentclass[preprint,review,11pt,authoryear]{elsarticle}
+\else
+  \documentclass[preprint,11pt,authoryear]{elsarticle}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=4pt]{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{orcidlink}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+\crefname{figure}{Fig.}{Figs.}
+\Crefname{figure}{Fig.}{Figs.}
+\crefname{appsec}{Appendix}{Appendices}
+\ifdefined\REVIEW
+  \usepackage[margin=2.4cm]{geometry}
+  \usepackage{lineno}\linenumbers
+  \usepackage{etoolbox}
+  \AtBeginEnvironment{table}{\linespread{1}\selectfont}
+  \AtBeginEnvironment{algorithm}{\linespread{1}\selectfont}
+  \AtBeginEnvironment{figure}{\linespread{1}\selectfont}
+\else
+  \usepackage[margin=2.4cm]{geometry}
+  \linespread{1.08}
+\fi
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.6}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.75}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\eps}{\varepsilon}
+\journal{Ocean Engineering}
+
+\begin{document}
+\begin{frontmatter}
+\title{A verifiable LLM agent for ship--shore integrated maintenance decision support of UUV swarms}
+
+\author[aff1]{Keqing Chang\corref{cor1}\orcidlink{0009-0002-1622-989X}}
+\ead{changkeqing@buaa.edu.cn}
+\cortext[cor1]{Corresponding author}
+\affiliation[aff1]{organization={School of Reliability and Systems Engineering, Beihang University}, city={Beijing}, postcode={100191}, country={China}}
+
+\begin{abstract}
+During long deployments of unmanned underwater vehicle (UUV) swarms, a ship--shore support cell decides daily which vehicles to fly, recall or repair. Much of the relevant information sits in free text (technician logs, operator orders) that optimisation models cannot read. We ask whether a large language model (LLM) can act as the maintenance decision assistant in this loop with checkable output and controlled risk, and where its value over pure optimisation comes from. The LLM returns a plan with typed claims (fault flags, information updates, operator commitments), each citing the messages it relies on. A risk verifier admits a claim only if the cited messages support it, lets admitted claims only tighten its belief, and checks a per-sortie chance constraint by Monte Carlo on a battery-fade model fitted to NASA's Randomized Battery Usage data. We prove that admitted claims only shrink the admissible set, that acceptance is sound and that the loop ends feasibly. In 40 paired simulated 14-day deployments, the LLM with the verifier (Claude Sonnet~5.5) raised task completion from 79.8\% to 86.2\%, reduced sorties above the risk limit from 3.8\% to 0.4\% and losses from 0.73 to 0.15 vehicles per deployment, and cut support cost by 59\% relative to a full-horizon mixed-integer programme with inspections. Most of the gain comes from information in the text, and it persisted on real work-order text, although the LLMs then missed half of the leak reports. With the open-weight Qwen3.5-4B, the verifier blocked fabricated evidence but not omitted facts.
+\end{abstract}
+
+\begin{keyword}
+Large language model \sep UUV swarm \sep Maintenance decision support \sep Chance constraint \sep Verification \sep Ship--shore integrated support
+\end{keyword}
+\end{frontmatter}
+
+\input{sec_intro.tex}
+\input{sec_method.tex}
+\input{sec_env.tex}
+\input{sec_results.tex}
+\input{sec_discussion.tex}
+
+\section{Conclusion}\label{sec:conclusion}
+An LLM can serve as the daily maintenance and tasking assistant of a ship--shore support cell for a UUV swarm, provided that its reading of the free-text record is returned as citation-backed claims and that a model-based verifier, not the LLM, decides on risk. With a capable model, this combination gave the highest task completion, the lowest rate of sorties above the risk limit and the fewest losses among the implementable methods, at a latency compatible with daily decisions. Its advantage over pure optimisation comes mainly from reading the text and from the interaction between planner and verifier, not from solving the structured problem better, and it held when the messages were rewritten in the style of real maintenance work orders. The verifier reliably blocks fabricated claims but cannot detect omitted ones, which is why a small open-weight model did not meet the risk limit. Future work should use real UUV maintenance records, keep verified claims in the verifier's state until a repair record supersedes them, defend against adversarial text, and test the evidence check's normalisation against the surface forms found in real records.
+
+\section*{CRediT authorship contribution statement}
+\textbf{Keqing Chang:} Conceptualization, Methodology, Software, Writing -- original draft, Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The author declares no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data and code availability}
+Code, prompts, model-call logs and result files are available at \url{https://github.com/ChangKeqing/uuv-llm-agent} under the MIT licence. The battery data are the public NASA Randomized Battery Usage data set \citep{nasa_rw}, and the maintenance text is derived from the public MaintNorm corpus \citep{bikaun2024maintnorm}.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work the author used the Claude assistant (Anthropic; models Claude Opus~5.5 and Claude Fable~5.2) in order to implement the simulation and analysis code, run the experiments and draft and edit the manuscript text. After using this tool, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article. The language models evaluated in the study (\cref{tab:models}) are objects of the research, not writing aids. The reported API cost of the experiments (USD~83 in total) covers only the evaluated models; the use of the assistant is not included in it.
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{refs}
+
+\input{sec_appendix.tex}
+\end{document}

@@ -1,0 +1,28 @@
+\documentclass[11pt]{letter}
+\usepackage[margin=2.5cm]{geometry}
+\signature{Keqing Chang\\ School of Reliability and Systems Engineering, Beihang University\\ changkeqing@buaa.edu.cn}
+\address{School of Reliability and Systems Engineering\\ Beihang University\\ Beijing 100191, China}
+\begin{document}
+\begin{letter}{Professor Hassan Ghassemi and the Guest Editors\\
+Special Issue ``Large Language Models for Intelligent Shipping: From Natural Language Understanding to Autonomous Maritime Decision Making''\\
+\emph{Ocean Engineering}}
+\opening{Dear Professor Ghassemi and Guest Editors,}
+
+We submit the manuscript ``A verifiable LLM agent for ship--shore integrated maintenance decision support of UUV swarms'' for consideration in the special issue on large language models for intelligent shipping.
+
+The call for papers names LLM-based decision support, ship condition monitoring and predictive maintenance, and deployment under safety-critical conditions. Our paper addresses these three themes together. It asks whether an LLM can act as the daily maintenance and tasking assistant of a ship--shore support cell for a UUV swarm with checkable output and controlled risk, and it measures where its added value over pure optimisation actually lies.
+
+The main contributions are:
+\begin{itemize}
+\item an architecture in which the LLM must back every reading of technician logs and operator instructions with citations, and a risk verifier admits only claims that the cited messages support and that can only tighten its belief, then enforces a per-sortie chance constraint by Monte Carlo on a battery-fade model fitted to the public NASA Randomized Battery Usage data;
+\item proofs that admitted claims can only shrink the admissible set, that acceptance is statistically sound, and that the revision loop terminates with a feasible plan;
+\item an open simulation benchmark and a controlled comparison with real model calls (Claude Sonnet~5.5 and the open-weight Qwen3.5-4B run locally) against a full-horizon MILP with inspections, a pure LLM, an LLM-as-translator ablation and an oracle-reading reference.
+\end{itemize}
+
+Over 40 paired 14-day deployments, the LLM with the verifier raised task completion from 79.8\% to 86.2\%, reduced over-limit sorties from 3.8\% to 0.4\% and vehicle losses from 0.73 to 0.15 per deployment, and cut support cost by 59\% relative to a MILP that values inspections, at 11.5\,s per daily decision. The result held when the messages were rewritten with the vocabulary, distractors and real sentences of maintenance work orders from a public corpus, although the models then reported only half of the real-worded leak reports; we document this omission failure openly. We also report the limits: most of the gain comes from information in free text rather than from better optimisation, the verifier's conservatism slightly increases instruction violations, a small open-weight model with the same verifier did not meet the risk limit because the verifier cannot detect facts the model omits, and the study is simulation-based. All code, prompts and model-call logs will be released.
+
+This manuscript has not been published and is not under consideration elsewhere. The author declares no competing interests. During the preparation of the work the author used the Claude assistant (Anthropic) for coding, running the experiments and drafting the text, as declared in the manuscript; the author takes full responsibility for its content.
+
+\closing{Sincerely,}
+\end{letter}
+\end{document}

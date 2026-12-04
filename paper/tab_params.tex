@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\caption{Simulator and verifier parameters. ``Fit'' values come from the NASA data; ``assumed'' values are engineering assumptions for a generic survey UUV.}
+\label{tab:params}
+\small
+\begin{tabular}{lll}
+\toprule
+Parameter & Value & Source \\
+\midrule
+Fade model mean $\ln a$ / sd & -9.79 / 1.73 & fit, 12 NASA RW cells \\
+Fade exponent $b$ mean / sd & 1.524 / 0.313 & fit \\
+Correlation $(\ln a,b)$ & -0.993 & fit \\
+Fit residual sd & 0.0206 & fit \\
+Vehicles $N$ / days $T$ & 8 / 14 & scenario \\
+Pack energy $E_0$ & 10 kWh & assumed \\
+Sector distances A / B & 12 / 20 km & assumed \\
+Energy log-sd $\sigma_E$; loiter $E_\ell$ & 0.08; 1.5 kWh & assumed \\
+Leak prior / onset per sortie / flood prob. & 0.12 / 0.03 / 0.25 & assumed \\
+SOH estimate noise $\sigma_m$; drift sd $\sigma_d$ & 0.015; 0.006 per day & assumed \\
+Crew capacity; spares & 2 per day; 2--3 packs, 2--3 seal kits & scenario \\
+Chance-constraint level $\varepsilon$; $\beta$; $M$ & 0.05; 0.01; 20\,000 & design \\
+Revision budget $R$ & 2 & design \\
+\bottomrule
+\end{tabular}
+\end{table}

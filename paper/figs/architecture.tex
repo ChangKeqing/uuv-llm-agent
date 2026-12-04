@@ -1,0 +1,31 @@
+\definecolor{inkA}{HTML}{191919}\definecolor{inkB}{HTML}{666666}
+\definecolor{fillIn}{HTML}{F3F3F3}\definecolor{fillLLM}{HTML}{DFF4EF}\definecolor{edgeLLM}{HTML}{00A888}
+\definecolor{fillVer}{HTML}{E3EEFB}\definecolor{edgeVer}{HTML}{257DE0}\definecolor{fillOK}{HTML}{E6F4E8}\definecolor{fillProj}{HTML}{F3F3F3}
+\begin{tikzpicture}[font=\footnotesize, >={Stealth[length=2.2mm]}, line width=0.6pt,
+  box/.style={draw=inkB, rounded corners=2pt, align=center, inner sep=4pt, text=inkA},
+  inp/.style={box, fill=fillIn, text width=36mm, minimum height=11mm},
+  llm/.style={box, draw=edgeLLM, fill=fillLLM, text width=35mm, minimum height=27mm},
+  ver/.style={box, draw=edgeVer, fill=fillVer, text width=35mm, minimum height=27mm},
+  res/.style={box, text width=22mm, minimum height=10mm},
+  lab/.style={font=\scriptsize, text=inkB}]
+\node[inp] (h) at (0, 1.55) {\textbf{Structured health}\\[-1pt]{\scriptsize SOH estimate, age, humidity}};
+\node[inp] (m) at (0, 0) {\textbf{Free-text messages}\\[-1pt]{\scriptsize logs, notes, operator orders}};
+\node[inp] (r) at (0,-1.55) {\textbf{Support resources}\\[-1pt]{\scriptsize spares, crew, windows}};
+\node[llm] (p) at (4.75, 0) {\textbf{LLM planner}\\[3pt]{\scriptsize\raggedright
+  $\bullet$ one action per vehicle\\ $\bullet$ fault flags\\ $\bullet$ distance / window updates\\ $\bullet$ operator commitments\\[2pt]
+  \textit{each claim cites message IDs}\par}};
+\node[ver] (v) at (9.45, 0) {\textbf{Risk verifier}\\[3pt]{\scriptsize\raggedright
+  V1 schema\\ V2 evidence (citations)\\ V3 crew, spares, windows\\ V4 chance constraint $\bar p\le\varepsilon$\\ V5 availability\\ V6 own commitments\par}};
+\node[box, fill=fillIn, text width=52mm, minimum height=9mm] (b) at (9.45, -2.6) {{\scriptsize Belief + Monte Carlo on the NASA-fitted\\[-1pt] battery-fade model, Hoeffding bound}};
+\node[res, fill=fillOK] (x) at (13.45, 0.8) {\textbf{Execute}\\[-1pt]{\scriptsize accepted plan}};
+\node[res, fill=fillProj] (q) at (13.45,-0.8) {\textbf{Safe projection}\\[-1pt]{\scriptsize after $R$ revisions}};
+\draw[->, inkB] (h.east) -- (p.west |- h.east);
+\draw[->, inkB] (m.east) -- (p.west);
+\draw[->, inkB] (r.east) -- (p.west |- r.east);
+\draw[->, inkB] (p.east) -- node[lab, above]{JSON} (v.west);
+\draw[->, inkB] (b.north) -- (v.south);
+\draw[->, inkB] (r.south) |- (b.west);
+\draw[->, inkB] (v.east |- x.west) -- node[lab, above, pos=0.55]{accept} (x.west);
+\draw[->, inkB] (v.east |- q.west) -- (q.west);
+\draw[->, edgeVer] (v.north) -- ++(0,0.5) -| node[lab, pos=0.25, above, text=edgeVer]{revise / reject, with quantified findings} (p.north);
+\end{tikzpicture}

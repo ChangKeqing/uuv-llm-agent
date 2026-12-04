@@ -1,0 +1,9 @@
+__pycache__/
+*.aux
+*.log
+!results/*.log
+!logs/*.log
+*.out
+*.blg
+*.spl
+.secrets/

@@ -1,0 +1,18 @@
+\begin{table}[h]
+\centering
+\caption{The MILP baseline with and without the inspection action, on the 40 main scenarios. $p$: Wilcoxon signed-rank test.}
+\label{tab:milpv}
+\small
+\begin{tabular}{lccc}
+\toprule
+Metric & Without inspection & With inspection & $p$ \\
+\midrule
+Task completion (\%) & 79.6 & 79.8 & 0.663 \\
+Sorties above limit (\%) & 5.44 & 3.79 & $<$0.001 \\
+Losses per deployment & 1.03 & 0.73 & 0.004 \\
+Support cost (k\$) & 142.5 & 113.6 & 0.946 \\
+Instruction violations (\%) & 24.5 & 36.3 & $<$0.001 \\
+Latency (s) & 0.3 & 1.4 & $<$0.001 \\
+\bottomrule
+\end{tabular}
+\end{table}

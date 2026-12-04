@@ -1,0 +1,67 @@
+\section{Simulation environment and protocol}\label{sec:env}
+
+\subsection{Battery degradation from public data}\label{sec:battery}
+Battery capacity fade is the only physical model fitted to data. We use the room-temperature cells of the NASA Randomized Battery Usage data set \citep{nasa_rw,bole2014}: cells RW3--RW6 and RW13--RW20, which are 18650 Li-ion cells cycled with random-walk load profiles and periodic reference discharges. The capacity of every reference discharge is obtained by coulomb counting, and aborted reference tests (shorter than 10\,min or delivering less than 0.3\,Ah) are excluded. Cumulative random-walk discharge throughput is converted into equivalent full cycles $n$, and the power law
+\begin{equation}
+h(n)=\frac{C(n)}{C_0}=1-a\,n^{b}
+\end{equation}
+is fitted to each cell by nonlinear least squares, a common empirical form for cycling-induced fade \citep{wang2011cycle}. \Cref{fig:battery}a shows the data and the fits. Across the 12 cells, $\ln a$ and $b$ are strongly negatively correlated, so we model the fleet as bivariate normal in $(\ln a,b)$ with the empirical means, standard deviations and correlation, plus the mean residual standard deviation (\cref{tab:params}). Every simulated pack draws its own $(a,b)$, and every new pack fitted during a battery swap draws a fresh pair.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/battery_fit.pdf}
+\caption{Battery-fade model fitted to the NASA Randomized Battery Usage data. (a) Reference-discharge capacities (grey) and per-cell power-law fits (blue) for 12 room-temperature cells. (b) Fleet model sampled from the fitted bivariate normal distribution of $(\ln a,b)$; the grey band marks the range of initial pack usage in the simulator.}
+\label{fig:battery}
+\end{figure}
+
+\input{tab_params.tex}
+
+\subsection{Scenario generator}
+Each deployment lasts $T=14$ days with $N=8$ vehicles. Initial pack usage is drawn uniformly between 40 and 260 equivalent full cycles, which gives a fleet of mixed age. A sortie consumes transit energy (round trip at 5.4\,km/h and 0.5\,kW) and a 6\,h survey at 0.45\,kW, scaled by a lognormal factor with log-standard deviation 0.08. With the forecast recovery-failure probability, the vehicle has to loiter overnight, which costs a further 1.5\,kWh. A vehicle is lost if the energy it needs exceeds its usable pack energy. Each vehicle starts with a seal leak with probability 0.12, a leak develops with probability 0.03 per sortie, and a leaking vehicle floods with probability 0.25 per sortie. The humidity score follows $\mathcal{N}(0.10,0.05^2)$ for a dry vehicle and $\mathcal{N}(0.22,0.08^2)$ for a leaking one.
+
+Free text is generated from latent events through paraphrase templates. The templates cover pre-deployment workshop notes, recovery-crew notes on water in the aft section (probability 0.55 per sortie of a leaking vehicle), telemetry leak alarms, distractor notes on dry inspections or biofouling (probability 0.12), inspection reports (which detect a leak with probability 0.9), data-processing notes on unusable survey lines, and repair records. Each deployment also has three operator instructions: a surge in sector~B, a ``hold'' on one vehicle that carries a unique payload, and a ban on battery swaps until resupply.
+
+Four scenario families test robustness, and a fifth tests realistic writing:
+\begin{description}
+\item[Nominal.] Instructions in explicit wording; complete telemetry.
+\item[Stale or missing telemetry.] Three vehicles lose telemetry for 3--5 days, so their SOH estimates age, and two vehicles have no SOH estimate for the first three days.
+\item[Unseen events.] Event types that are absent from the SOP and from the output-format examples: a mothership diversion that moves the station 14\,km further from sector B for three days, a squall that makes recovery impossible on one evening, and a navigation (DVL) fault that makes one vehicle's survey lines useless. All three appear only in free text.
+\item[Ambiguous instructions.] Instructions in informal wording (``push the far area harder for a few days'', ``keep the CTD vehicle busy for the time being'', ``only swap the really tired packs''). Their meaning can be recovered from a glossary in the SOP, and the ground truth follows that glossary.
+\item[Field-style text.] The nominal scenarios replayed exactly (same seeds and the same random numbers for every latent event), with every human-written message rewritten in the style of real maintenance work orders. The rewriting uses MaintNorm \citep{bikaun2024maintnorm}, a public corpus of 12\,000 maintenance short texts from three Australian mining companies released under the MIT licence, in which every token is paired with its normalised form. Inverting these pairs gives 2\,063 words with their observed real-world variants (abbreviations such as \emph{rep}, \emph{int}, \emph{hyd}, misspellings such as \emph{untill}, and inconsistent case), which replace words with probability 0.45. Whole messages are set in upper case with the corpus frequency (31\%), vehicle identifiers and day and distance expressions take varying forms (\emph{UUV-01}, \emph{veh 2}, \emph{\#7}, \emph{d9}, \emph{14KM}), and one to three real work orders about leaks, seals, hydraulics or engines of other equipment (e.g.\ \emph{Rep hyd oil leak}) are added each day as distractors. Repair, battery-swap and loss records stay in system format, as maintenance systems generate them. Ground-truth tags are unchanged.
+\item[Real-sentence text.] As field-style text, but the body of every crew, workshop and telemetry note about a vehicle is replaced by a real MaintNorm sentence written by a maintenance technician: one of 65 real leak reports (e.g.\ \emph{THROUGH SHAFT SEAL LEAKING}, \emph{oil leak in top rear compartment}) when the vehicle has a leak, and one of 416 real routine entries (e.g.\ \emph{Fan Filter Cleaning/ Replacement}) otherwise. Sentences that name machine codes or parts a UUV does not have (fuel, coolant, brakes, tyres, engines and the like) are excluded. Only the vehicle identifier and a short header (\emph{Post-dive V5:}) are added. The fault wording is therefore genuinely human-written, but it comes from mining equipment, not from underwater vehicles.
+\end{description}
+Every random draw is keyed on the seed, day, vehicle and purpose, so all methods face the same exogenous randomness for a given family and seed (common random numbers).
+
+\subsection{Metrics}
+\begin{itemize}
+\item \emph{Task completion}: the fraction of required vehicle slots (by sector and day, using the true requirement including operator changes) filled by vehicles that returned with usable data.
+\item \emph{Sorties above the risk limit} (risk-constraint violation rate): the fraction of executed sorties whose true loss probability, computed from the latent state (true SOH, leak status, distance and recovery conditions), exceeds $\eps=0.05$.
+\item \emph{Vehicle losses} per deployment.
+\item \emph{Support cost}: maintenance, labour and sortie costs plus USD~120\,000 per lost vehicle.
+\item \emph{Instruction-violation rate}: the fraction of instruction-relevant decisions that contradict an operator instruction in force, i.e. taking a held vehicle off its sector or into maintenance while it is safe to fly, or swapping a pack above the threshold during a swap ban.
+\item \emph{Decision latency}: wall-clock time per daily decision, including all LLM calls, verification and optimisation.
+\item \emph{Verifier statistics}: first-round verdicts, revisions, projections and findings by check.
+\end{itemize}
+
+\subsection{Models, prompts and settings}
+The API model is Claude Sonnet~5.5 (identifier \texttt{claude-sonnet-5-5}, returned identically by every call), accessed through the Anthropic Messages API with at most 1\,800 output tokens and extended thinking off. The API does not expose a temperature parameter for this model generation, so decoding uses the provider default, and we quantify run-to-run variability with replicate runs instead (\cref{sec:variability}). The open-weight model is Qwen3.5-4B \citep{qwen35} in the official Q4\_K\_M GGUF build, served locally by llama.cpp \citep{llamacpp} on two CPU cores with temperature 0, top-$k$ 1, thinking disabled, JSON output mode and at most 700 output tokens. \Cref{tab:models} lists the exact versions. The SOP, the planner and extractor tasks and the revision template are identical for both models and are released verbatim with the code. Every call is logged with the returned model identifier, decoding settings, full prompt, raw output, token usage and latency.
+
+\begin{table}[t]
+\centering
+\caption{Language models and versions used in all experiments. All calls were made between 2 and 3 December 2026 (UTC).}
+\label{tab:models}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}}
+\toprule
+ & API model & Open-weight model \\
+\midrule
+Model & Claude Sonnet 5.5 (Anthropic) & Qwen3.5-4B (Qwen team) \\
+Version identifier & \texttt{claude-sonnet-5-5}, as requested and as returned by every call & GGUF build \texttt{Qwen3.5-4B-Q4\_K\_M.gguf} (4-bit), SHA-256 \texttt{217002fa\ldots89c14} \\
+Access & Anthropic Messages API & llama.cpp server, commit \texttt{7d58ebd}, 2 CPU cores \\
+Decoding & Provider default (temperature not exposed); extended thinking off; $\le$1\,800 output tokens & Temperature 0, top-$k$ 1; thinking off; JSON mode; $\le$700 output tokens \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Experimental design}
+Every method is run on the same 40 scenarios (4 families $\times$ 10 seeds), and every Claude arm and both MILP-based references also on the 10 field-style and the 10 real-sentence scenarios. For the API model, the LLM + verifier arm is run twice more on 20 of them (seeds 0--4) to estimate run-to-run variability. Because the open-weight model needs about two minutes per call on CPU, its pure-LLM and LLM + verifier arms are run on one seed per family (four scenarios each). Methods are compared with paired Wilcoxon signed-rank tests on per-deployment metrics over identical scenarios, and we report 95\% $t$-intervals of the means.

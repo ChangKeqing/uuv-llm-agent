@@ -1,0 +1,185 @@
+16 episodes to run
+Traceback (most recent call last):
+  File "/root/.local/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/root/.local/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/root/.local/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/local/lib/python3.13/http/client.py", line 1478, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/client.py", line 312, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/.local/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/root/.local/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/root/.local/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/lib/python3.13/site-packages/urllib3/util/util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "/root/.local/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/root/.local/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/root/.local/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/local/lib/python3.13/http/client.py", line 1478, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/client.py", line 312, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/claude/proj/src/run.py", line 113, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/proj/src/run.py", line 109, in main
+    job(j)
+    ~~~^^^
+  File "/home/claude/proj/src/run.py", line 94, in job
+    summ, days = run_episode(p, f, s, clients, r)
+                 ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/proj/src/run.py", line 42, in run_episode
+    plan, meta = pol.act(o, ep)
+                 ~~~~~~~^^^^^^^
+  File "/home/claude/proj/src/agents.py", line 139, in act
+    text, _, u = self.client.chat(SYSTEM_PLANNER, msgs, tag=tag + f"|r{r+1}")
+                 ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/proj/src/llm.py", line 90, in chat
+    r = requests.post(self.url + "/v1/chat/completions", json=body, timeout=1800).json()
+        ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/lib/python3.13/site-packages/requests/api.py", line 134, in post
+    return request("post", url, data=data, json=json, **kwargs)
+  File "/root/.local/lib/python3.13/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.local/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/root/.local/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/root/.local/lib/python3.13/site-packages/requests/adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+8 episodes to run
+Traceback (most recent call last):
+  File "/home/claude/proj/src/run.py", line 113, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/proj/src/run.py", line 109, in main
+    job(j)
+    ~~~^^^
+  File "/home/claude/proj/src/run.py", line 94, in job
+    summ, days = run_episode(p, f, s, clients, r)
+                 ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/proj/src/run.py", line 42, in run_episode
+    plan, meta = pol.act(o, ep)
+                 ~~~~~~~^^^^^^^
+  File "/home/claude/proj/src/agents.py", line 110, in act
+    text, _, u = self.client.chat(SYSTEM_PLANNER, msgs, tag=tag + "|r0")
+                 ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/proj/src/llm.py", line 92, in chat
+    text = r["choices"][0]["message"]["content"]
+           ~^^^^^^^^^^^
+KeyError: 'choices'
+8 episodes to run
+Traceback (most recent call last):
+  File "/home/claude/proj/src/run.py", line 113, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/proj/src/run.py", line 109, in main
+    job(j)
+    ~~~^^^
+  File "/home/claude/proj/src/run.py", line 94, in job
+    summ, days = run_episode(p, f, s, clients, r)
+                 ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/proj/src/run.py", line 42, in run_episode
+    plan, meta = pol.act(o, ep)
+                 ~~~~~~~^^^^^^^
+  File "/home/claude/proj/src/agents.py", line 110, in act
+    text, _, u = self.client.chat(SYSTEM_PLANNER, msgs, tag=tag + "|r0")
+                 ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/proj/src/llm.py", line 99, in chat
+    raise RuntimeError("llama server unavailable")
+RuntimeError: llama server unavailable
+8 episodes to run
+Traceback (most recent call last):
+  File "/home/claude/proj/src/run.py", line 113, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/proj/src/run.py", line 109, in main
+    job(j)
+    ~~~^^^
+  File "/home/claude/proj/src/run.py", line 94, in job
+    summ, days = run_episode(p, f, s, clients, r)
+                 ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/proj/src/run.py", line 42, in run_episode
+    plan, meta = pol.act(o, ep)
+                 ~~~~~~~^^^^^^^
+  File "/home/claude/proj/src/agents.py", line 110, in act
+    text, _, u = self.client.chat(SYSTEM_PLANNER, msgs, tag=tag + "|r0")
+                 ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/proj/src/llm.py", line 99, in chat
+    raise RuntimeError("llama server unavailable")
+RuntimeError: llama server unavailable
+8 episodes to run
+Traceback (most recent call last):
+  File "/home/claude/proj/src/run.py", line 113, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/proj/src/run.py", line 109, in main
+    job(j)
+    ~~~^^^
+  File "/home/claude/proj/src/run.py", line 94, in job
+    summ, days = run_episode(p, f, s, clients, r)
+                 ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/proj/src/run.py", line 42, in run_episode
+    plan, meta = pol.act(o, ep)
+                 ~~~~~~~^^^^^^^
+  File "/home/claude/proj/src/agents.py", line 139, in act
+    text, _, u = self.client.chat(SYSTEM_PLANNER, msgs, tag=tag + f"|r{r+1}")
+                 ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/proj/src/llm.py", line 99, in chat
+    raise RuntimeError("llama server unavailable")
+RuntimeError: llama server unavailable
+8 episodes to run
+qwen:llmv      nominal   s0 r0 comp=0.803 viol=0.081 loss=1 cost=134800 instr=0.00 lat=268.1s rej=0.7142857142857143 [3753s, spent $0.00]
+qwen:llm       nominal   s0 r0 comp=0.908 viol=0.111 loss=2 cost=256200 instr=0.00 lat=130.0s rej=None [1819s, spent $0.00]
+qwen:llmv      stale     s0 r0 comp=0.756 viol=0.052 loss=1 cost=154900 instr=0.00 lat=252.9s rej=0.6428571428571429 [3540s, spent $0.00]
+qwen:llm       stale     s0 r0 comp=0.821 viol=0.069 loss=2 cost=276900 instr=0.00 lat=118.0s rej=None [1652s, spent $0.00]
+qwen:llmv      unseen    s0 r0 comp=0.595 viol=0.170 loss=1 cost=131900 instr=0.00 lat=369.2s rej=1.0 [5169s, spent $0.00]
+qwen:llm       unseen    s0 r0 comp=0.662 viol=0.308 loss=7 cost=854300 instr=0.00 lat=116.9s rej=None [1637s, spent $0.00]
+qwen:llmv      ambiguous s0 r0 comp=0.684 viol=0.167 loss=1 cost=133300 instr=0.00 lat=273.7s rej=0.8571428571428571 [3832s, spent $0.00]
+qwen:llm       ambiguous s0 r0 comp=0.671 viol=0.262 loss=5 cost=613500 instr=0.00 lat=123.7s rej=None [1731s, spent $0.00]

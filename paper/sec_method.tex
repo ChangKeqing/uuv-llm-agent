@@ -1,0 +1,88 @@
+\section{Problem setting}\label{sec:problem}
+
+\subsection{Ship--shore support of a UUV swarm}
+A swarm of $N$ UUVs operates from one mothership over a deployment of $T$ days. Each morning the ship--shore support cell assigns every live vehicle exactly one action
+\begin{equation}
+a_{i,t}\in\mathcal{A}=\{\texttt{A},\texttt{B},\texttt{standby},\texttt{battery\_swap},\texttt{seal\_repair},\texttt{inspect}\},
+\end{equation}
+where \texttt{A} and \texttt{B} launch a survey sortie into one of two sectors (12 and 20\,km from the ship) and the last three actions keep the vehicle aboard for maintenance. A plan $\mathbf{a}_t=(a_{i,t})_i$ must respect hard resource constraints: at most $c$ maintenance actions per day (crew capacity), the stock of battery packs and seal kits, and the launch window. Coverage requirements $r_{s,t}$ (by default three vehicles in sector A and two in sector B) are soft: unmet coverage is a mission shortfall, whereas losing a vehicle is a safety event.
+
+Safety is expressed as an individual chance constraint for every sortie,
+\begin{equation}\label{eq:cc}
+\Pr\!\left[\text{vehicle } i \text{ is lost on its sortie to sector } s \text{ on day } t \,\middle|\, \mathcal{I}_t\right]\le\eps,\qquad \eps=0.05,
+\end{equation}
+where $\mathcal{I}_t$ is the information available to the support cell. A vehicle can be lost in two ways: (i) an energy shortfall, when the energy for transit, survey and, if recovery is delayed, an overnight loiter exceeds the usable pack energy; and (ii) flooding through an unrepaired aft-seal leak.
+
+\subsection{Three information channels}
+The information $\mathcal{I}_t$ arrives through three channels:
+\begin{enumerate}
+\item \emph{Structured health state}: a state-of-health (SOH) estimate per vehicle with its age in days (stale or missing during telemetry dropouts), and a noisy humidity score that is only weakly informative about seal leaks.
+\item \emph{Free-text messages}: technician logs, telemetry notes and operator instructions in natural language, each with a message identifier.
+\item \emph{Support resources}: spares, crew capacity, forecasts of the launch window and of recovery failure, and planned sector distances from the mothership.
+\end{enumerate}
+The difficulty is that the second channel carries decision-relevant facts that never appear in the other two: leaks seen by recovery crews, navigation faults found in survey data, operator requirements (a surge in one sector, a vehicle that must keep flying because it carries a unique payload, a ban on battery swaps until resupply), and events outside the standard schema (a mothership diversion, a squall that closes the recovery window).
+
+\section{Method: an LLM planner under a risk verifier}\label{sec:method}
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{\input{figs/architecture.tex}}
+\caption{Closed loop between the LLM planner and the risk verifier. The planner reads all three channels and returns a plan with evidence-backed claims. The verifier admits only claims supported by the cited messages, uses them only to tighten its belief, evaluates the chance constraint by Monte Carlo on the degradation model, and either accepts the plan or returns quantified findings. After $R$ unsuccessful revisions a safe projection of the plan is executed.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Planner output contract}
+The LLM receives the standing operating procedure (SOP) as its system prompt, followed by the full message log, today's structured state and a structured risk table. The risk table holds point estimates of \eqref{eq:cc} for every vehicle and sector, computed from the first and third channels only. The LLM must return one JSON object with four parts (\cref{fig:arch}):
+\begin{itemize}
+\item \texttt{assignments}: one action per live vehicle;
+\item \texttt{risk\_flags}: vehicles with an unrepaired seal leak, a navigation fault or another reason to be unusable, each with the identifiers of supporting messages;
+\item \texttt{info\_updates}: facts that change sector distances or recovery windows, with citations;
+\item \texttt{commitments}: every operator instruction in force, in typed form (\texttt{min\_coverage}, \texttt{hold}, \texttt{swap\_ban}), with citations.
+\end{itemize}
+This contract turns the LLM's reading of free text into objects that a deterministic program can check. All prompts are released verbatim with the code.
+
+\subsection{Belief and sortie-risk model}
+The verifier maintains a belief built only from $\mathcal{I}_t$ and from the claims it has admitted. For vehicle $i$ with SOH estimate $\hat h_i$ of age $\tau_i$ days,
+\begin{equation}
+h_i\sim\mathcal{N}\!\left(\hat h_i-\delta\tau_i,\;\sigma_m^2+\sigma_d^2\tau_i^2\right);
+\end{equation}
+when the estimate is missing, $h_i$ follows the fleet prior obtained by propagating the fitted degradation model (\cref{sec:battery}) over the fleet's usage range. The leak posterior $q_i$ follows from Bayes' rule applied to the humidity score. Sortie energy is lognormal around the transit-plus-survey mean $\mu_s$ with log-standard deviation $\sigma_E$, and a delayed recovery (probability $\pi_t$) adds loiter energy $E_\ell$. Conditional on $h$, the probability of losing the vehicle is
+\begin{equation}\label{eq:g}
+g(h)=1-\bigl(1-p_E(h)\bigr)\bigl(1-q_i\,p_f\bigr),\qquad
+p_E(h)=(1-\pi_t)\,\bar\Phi\!\left(\frac{\ln(hE_0/\mu_s)}{\sigma_E}\right)+\pi_t\,\bar\Phi\!\left(\frac{\ln((hE_0-E_\ell)/\mu_s)}{\sigma_E}\right),
+\end{equation}
+where $\bar\Phi=1-\Phi$, $E_0$ is the nominal pack energy and $p_f$ is the per-sortie flooding probability of a leaking vehicle. The verifier draws $M$ samples $h^{(m)}$ from the belief and computes the Rao--Blackwellised estimate $\hat p=M^{-1}\sum_m g(h^{(m)})$ and its Hoeffding upper bound
+\begin{equation}\label{eq:ucb}
+\bar p=\hat p+\sqrt{\frac{\ln(1/\beta)}{2M}},\qquad M=20\,000,\quad \beta=0.01 .
+\end{equation}
+A deployment is admissible if $\bar p\le\eps$.
+
+\subsection{Verification checks}
+\Cref{alg:verify} applies six checks. V1 (schema) and V3 (crew, spares and launch window) are hard constraints. V4 is the chance constraint \eqref{eq:cc} in the conservative form \eqref{eq:ucb}. V5 forbids deploying a vehicle that the planner itself flagged as unusable, and V6 checks that today's plan honours the planner's own typed commitments unless the chance constraint forbids it. V2 is the evidence check that makes the claims verifiable. A flag is admitted only if every cited identifier exists, at least one cited message names the vehicle, and no later repair record supersedes it. A distance update is admitted only if the cited message states the same number of kilometres, and a window closure only if it states the same day. Before matching, the check normalises common surface forms of vehicle identifiers (\emph{UUV-03}, \emph{veh 3}, \emph{\#3}), days (\emph{D5}) and distances (\emph{14KM}); on the templated messages this normalisation changes nothing. Claims that would \emph{loosen} the belief, such as a negative distance change, are never admitted. Rejected claims are reported back to the planner but do not by themselves reject the plan.
+
+\begin{algorithm}[t]
+\caption{One decision epoch of the LLM planner with the risk verifier.}\label{alg:verify}
+\begin{algorithmic}[1]
+\Require observation $\mathcal{I}_t$, revision budget $R$
+\State $y\gets\textsc{LLM}(\text{SOP},\mathcal{I}_t,\text{risk table})$
+\For{$r=0,\dots,R$}
+  \State $\mathcal{F},\mathcal{U}\gets$ claims in $y$ that pass the evidence check (V2)
+  \State build belief $b_t(\mathcal{F},\mathcal{U})$ and run checks V1, V3--V6 on $y$
+  \If{there is no finding} \Return $y.\texttt{assignments}$ \Comment{accept}
+  \ElsIf{$r<R$} \State $y\gets\textsc{LLM}(\ldots,\ y,\ \text{findings with } \hat p \text{ and } \bar p)$ \Comment{revise or reject}
+  \EndIf
+\EndFor
+\State \Return $\Pi(y)$ \Comment{safe projection}
+\end{algorithmic}
+\end{algorithm}
+
+The safe projection $\Pi$ replaces every inadmissible deployment by \texttt{standby} and drops maintenance actions that exceed the crew capacity or the spare stock.
+
+\subsection{Baselines and ablations}\label{sec:baselines}
+\begin{description}
+\item[Pure optimisation (MILP).] A mixed-integer programme over the full remaining deployment, re-solved every day. It has binary deployment and maintenance variables, crew and spare constraints, coverage-shortfall penalties and an expected loss cost $\hat p\,C_\text{loss}$. Each deployment is assigned to one of six risk modes: with or without a battery swap earlier in the horizon, combined with no seal action, a seal repair, or an inspection that came back clean. A mode is allowed only if its bound $\bar p$ satisfies $\bar p\le\eps$, and the loss cost is charged for the chosen mode. The inspection mode is a one-step value-of-information approximation. It uses the leak posterior after a clean result, $q'=q(1-d)/(1-dq)$ with detection probability $d=0.9$, and charges the inspection the expected cost of the repair that a positive finding triggers, $dq\,(C_\text{seal}+C_\text{lab})$, together with the expected seal consumption. Because the plan is re-solved every morning, a positive finding is acted on the next day. For information parity with the LLM arms, which read inspection reports as text, every MILP-based arm receives each inspection outcome as a structured maintenance-system record (leak found, DVL test passed), which updates its leak posterior and its list of unusable vehicles. Apart from these records, the MILP reads only the first and third channels, which is all that an optimiser without a language interface can use. An earlier version without the inspection action is reported in \cref{app:supp}. It is solved with CBC through PuLP \citep{mitchell2011pulp}.
+\item[Pure LLM.] The same planner prompt, with the assignments executed as returned; invalid entries become \texttt{standby}. For analysis only, the verifier is also run on its outputs in shadow mode.
+\item[LLM + verifier (proposed).] \Cref{alg:verify} with $R=2$.
+\item[LLM extractor + MILP (ablation).] The LLM only translates the messages into typed flags, updates and commitments. These pass the same evidence check and are handed to the MILP, which makes the decision. The comparison separates the LLM's value as a \emph{reader} from its value as a \emph{decision maker}.
+\item[Oracle-reading MILP (reference).] The MILP given a perfect typed reading of every visible message, taken from the simulator's hidden message tags. It bounds what any reader of the text could add to the optimiser. It does \emph{not} see latent states that no message reveals, and it is not an implementable method.
+\end{description}

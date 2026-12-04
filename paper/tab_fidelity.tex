@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Reading fidelity: typed facts produced by the LLM compared with a perfect reading of the visible messages, over all decision epochs (only facts still in force are scored). P = precision, R = recall.}
+\label{tab:fidelity}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+Method & \multicolumn{2}{c}{Leak / fault flags} & \multicolumn{2}{c}{Operator commitments} & \multicolumn{2}{c}{Distance / window updates} \\
+ & P & R & P & R & P & R \\
+\midrule
+Pure LLM & 1.00 & 0.80 & 0.88 & 0.79 & 1.00 & 0.67 \\
+LLM extractor + MILP & 1.00 & 0.88 & 0.86 & 0.78 & 1.00 & 1.00 \\
+LLM + verifier & 1.00 & 0.93 & 0.87 & 0.84 & 1.00 & 0.95 \\
+Pure LLM (Qwen) & 0.87 & 0.68 & 0.48 & 0.63 & 0.50 & 0.33 \\
+LLM + verifier (Qwen) & 0.89 & 0.57 & 0.46 & 0.56 & 0.75 & 0.50 \\
+\bottomrule
+\end{tabular}
+\end{table}

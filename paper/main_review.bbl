@@ -1,0 +1,272 @@
+\begin{thebibliography}{29}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Misc
+\bibitem[{Agyei et~al.(2024)Agyei, Sarhadi and Naeem}]{agyei2024colregs}
+\bibinfo{author}{Agyei, K.}, \bibinfo{author}{Sarhadi, P.},
+  \bibinfo{author}{Naeem, W.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Large language model-based decision-making for
+  {COLREGs} and the control of autonomous surface vehicles}.
+\newblock \bibinfo{howpublished}{arXiv:2411.16587}.
+%Type = Inproceedings
+\bibitem[{Alshiekh et~al.(2018)Alshiekh, Bloem, Ehlers, K{\"o}nighofer, Niekum
+  and Topcu}]{alshiekh2018}
+\bibinfo{author}{Alshiekh, M.}, \bibinfo{author}{Bloem, R.},
+  \bibinfo{author}{Ehlers, R.}, \bibinfo{author}{K{\"o}nighofer, B.},
+  \bibinfo{author}{Niekum, S.}, \bibinfo{author}{Topcu, U.},
+  \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{Safe reinforcement learning via shielding}, in:
+  \bibinfo{booktitle}{Proceedings of the AAAI Conference on Artificial
+  Intelligence}, pp. \bibinfo{pages}{2669--2678}.
+\newblock \DOIprefix\doi{10.1609/aaai.v32i1.11797}.
+%Type = Inproceedings
+\bibitem[{Bikaun et~al.(2024)Bikaun, Hodkiewicz and Liu}]{bikaun2024maintnorm}
+\bibinfo{author}{Bikaun, T.}, \bibinfo{author}{Hodkiewicz, M.},
+  \bibinfo{author}{Liu, W.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{{MaintNorm}: A corpus and benchmark model for lexical
+  normalisation and masking of industrial maintenance short text}, in:
+  \bibinfo{booktitle}{Proceedings of the Ninth Workshop on Noisy and
+  User-generated Text (W-NUT 2024)}, \bibinfo{publisher}{Association for
+  Computational Linguistics}, \bibinfo{address}{San {\.G}iljan, Malta}. pp.
+  \bibinfo{pages}{68--78}.
+\newblock \URLprefix \url{https://aclanthology.org/2024.wnut-1.7}.
+%Type = Inproceedings
+\bibitem[{Bole et~al.(2014a)Bole, Kulkarni and Daigle}]{bole2014}
+\bibinfo{author}{Bole, B.}, \bibinfo{author}{Kulkarni, C.S.},
+  \bibinfo{author}{Daigle, M.}, \bibinfo{year}{2014}a.
+\newblock \bibinfo{title}{Adaptation of an electrochemistry-based {Li-Ion}
+  battery model to account for deterioration observed under randomized use},
+  in: \bibinfo{booktitle}{Annual Conference of the Prognostics and Health
+  Management Society}.
+%Type = Misc
+\bibitem[{Bole et~al.(2014b)Bole, Kulkarni and Daigle}]{nasa_rw}
+\bibinfo{author}{Bole, B.}, \bibinfo{author}{Kulkarni, C.S.},
+  \bibinfo{author}{Daigle, M.}, \bibinfo{year}{2014}b.
+\newblock \bibinfo{title}{Randomized battery usage data set}.
+\newblock \bibinfo{howpublished}{NASA Prognostics Data Repository, NASA Ames
+  Research Center, Moffett Field, CA.
+  \url{https://phm-datasets.s3.amazonaws.com/NASA/11.+Randomized+Battery+Usage+Data+Set.zip}}.
+%Type = Article
+\bibitem[{Brito and Griffiths(2016)}]{brito2016}
+\bibinfo{author}{Brito, M.}, \bibinfo{author}{Griffiths, G.},
+  \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{A {Bayesian} approach for predicting risk of
+  autonomous underwater vehicle loss during their missions}.
+\newblock \bibinfo{journal}{Reliability Engineering \& System Safety}
+  \bibinfo{volume}{146}, \bibinfo{pages}{55--67}.
+\newblock \DOIprefix\doi{10.1016/j.ress.2015.10.004}.
+%Type = Article
+\bibitem[{Calafiore and Campi(2006)}]{calafiore2006}
+\bibinfo{author}{Calafiore, G.C.}, \bibinfo{author}{Campi, M.C.},
+  \bibinfo{year}{2006}.
+\newblock \bibinfo{title}{The scenario approach to robust control design}.
+\newblock \bibinfo{journal}{IEEE Transactions on Automatic Control}
+  \bibinfo{volume}{51}, \bibinfo{pages}{742--753}.
+\newblock \DOIprefix\doi{10.1109/TAC.2006.875041}.
+%Type = Article
+\bibitem[{Charnes and Cooper(1959)}]{charnes1959}
+\bibinfo{author}{Charnes, A.}, \bibinfo{author}{Cooper, W.W.},
+  \bibinfo{year}{1959}.
+\newblock \bibinfo{title}{Chance-constrained programming}.
+\newblock \bibinfo{journal}{Management Science} \bibinfo{volume}{6},
+  \bibinfo{pages}{73--79}.
+\newblock \DOIprefix\doi{10.1287/mnsc.6.1.73}.
+%Type = Misc
+\bibitem[{Chen et~al.(2026)Chen, Tang, Chen and Liu}]{chen2026lassa}
+\bibinfo{author}{Chen, H.}, \bibinfo{author}{Tang, Z.}, \bibinfo{author}{Chen,
+  Y.}, \bibinfo{author}{Liu, Y.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{LASSA} architecture-based autonomous fault-tolerant
+  control of unmanned underwater vehicles}.
+\newblock \bibinfo{howpublished}{arXiv:2605.09494}.
+%Type = Inproceedings
+\bibitem[{Deng et~al.(2024)Deng, Namoano, Zheng, Khan and
+  Erkoyuncu}]{deng2024prescription}
+\bibinfo{author}{Deng, H.}, \bibinfo{author}{Namoano, B.},
+  \bibinfo{author}{Zheng, B.}, \bibinfo{author}{Khan, S.},
+  \bibinfo{author}{Erkoyuncu, J.A.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{From prediction to prescription: Large language model
+  agent for context-aware maintenance decision support}, in:
+  \bibinfo{booktitle}{Proceedings of the 8th European Conference of the
+  Prognostics and Health Management Society}, p. \bibinfo{pages}{478}.
+%Type = Misc
+\bibitem[{Din et~al.(2025)Din, Akram, Bakht, Dong and Hussain}]{din2025usv}
+\bibinfo{author}{Din, M.U.}, \bibinfo{author}{Akram, W.},
+  \bibinfo{author}{Bakht, A.B.}, \bibinfo{author}{Dong, Y.},
+  \bibinfo{author}{Hussain, I.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Maritime mission planning for unmanned surface vessel
+  using large language model}.
+\newblock \bibinfo{howpublished}{arXiv:2503.12065}.
+%Type = Misc
+\bibitem[{{ggml-org}(2026)}]{llamacpp}
+\bibinfo{author}{{ggml-org}}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{llama.cpp: {LLM} inference in {C/C++}}.
+\newblock \bibinfo{howpublished}{\url{https://github.com/ggml-org/llama.cpp}}.
+%Type = Article
+\bibitem[{Hoeffding(1963)}]{hoeffding1963}
+\bibinfo{author}{Hoeffding, W.}, \bibinfo{year}{1963}.
+\newblock \bibinfo{title}{Probability inequalities for sums of bounded random
+  variables}.
+\newblock \bibinfo{journal}{Journal of the American Statistical Association}
+  \bibinfo{volume}{58}, \bibinfo{pages}{13--30}.
+\newblock \DOIprefix\doi{10.1080/01621459.1963.10500830}.
+%Type = Article
+\bibitem[{Huang et~al.(2024)Huang, Yu, Ma, Zhong, Feng, Wang, Chen, Peng, Feng,
+  Qin and Liu}]{huang2024hallucination}
+\bibinfo{author}{Huang, L.}, \bibinfo{author}{Yu, W.}, \bibinfo{author}{Ma,
+  W.}, \bibinfo{author}{Zhong, W.}, \bibinfo{author}{Feng, Z.},
+  \bibinfo{author}{Wang, H.}, \bibinfo{author}{Chen, Q.},
+  \bibinfo{author}{Peng, W.}, \bibinfo{author}{Feng, X.}, \bibinfo{author}{Qin,
+  B.}, \bibinfo{author}{Liu, T.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{A survey on hallucination in large language models:
+  Principles, taxonomy, challenges, and open questions}.
+\newblock \bibinfo{journal}{ACM Transactions on Information Systems}
+  \DOIprefix\doi{10.1145/3703155}. \bibinfo{note}{published online November
+  2024}.
+%Type = Article
+\bibitem[{de~Jonge and Scarf(2020)}]{dejonge2020}
+\bibinfo{author}{de~Jonge, B.}, \bibinfo{author}{Scarf, P.A.},
+  \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{A review on maintenance optimization}.
+\newblock \bibinfo{journal}{European Journal of Operational Research}
+  \bibinfo{volume}{285}, \bibinfo{pages}{805--824}.
+\newblock \DOIprefix\doi{10.1016/j.ejor.2019.09.047}.
+%Type = Inproceedings
+\bibitem[{Kambhampati et~al.(2024)Kambhampati, Valmeekam, Guan, Verma, Stechly,
+  Bhambri, Saldyt and Murthy}]{kambhampati2024}
+\bibinfo{author}{Kambhampati, S.}, \bibinfo{author}{Valmeekam, K.},
+  \bibinfo{author}{Guan, L.}, \bibinfo{author}{Verma, M.},
+  \bibinfo{author}{Stechly, K.}, \bibinfo{author}{Bhambri, S.},
+  \bibinfo{author}{Saldyt, L.P.}, \bibinfo{author}{Murthy, A.B.},
+  \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Position: {LLMs} can't plan, but can help planning in
+  {LLM}-modulo frameworks}, in: \bibinfo{booktitle}{Proceedings of the 41st
+  International Conference on Machine Learning}, pp.
+  \bibinfo{pages}{22895--22907}.
+%Type = Misc
+\bibitem[{Khorrambakht et~al.(2026)Khorrambakht, Caissutti, Munafo and
+  Caiti}]{khorrambakht2026}
+\bibinfo{author}{Khorrambakht, E.}, \bibinfo{author}{Caissutti, C.},
+  \bibinfo{author}{Munafo, A.}, \bibinfo{author}{Caiti, A.},
+  \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{LLM}-assisted planning with distributed onboard
+  behaviour tree execution for multi-{AUV} missions}.
+\newblock \bibinfo{howpublished}{arXiv:2611.04518}.
+%Type = Article
+\bibitem[{Maione et~al.(2026)Maione, Arici, Hasan, Sukarevicius, Akyuz and
+  Karlsen}]{maione2026}
+\bibinfo{author}{Maione, F.}, \bibinfo{author}{Arici, S.S.},
+  \bibinfo{author}{Hasan, A.}, \bibinfo{author}{Sukarevicius, M.},
+  \bibinfo{author}{Akyuz, E.}, \bibinfo{author}{Karlsen, A.},
+  \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Agentic {AI} for autonomous condition monitoring and
+  predictive maintenance of marine vessels}.
+\newblock \bibinfo{journal}{Ocean Engineering} \bibinfo{volume}{364},
+  \bibinfo{pages}{127078}.
+\newblock \DOIprefix\doi{10.1016/j.oceaneng.2026.127078}.
+%Type = Misc
+\bibitem[{Masum et~al.(2026)Masum, de~Oliveira and Emu}]{masum2026sim2schedule}
+\bibinfo{author}{Masum, M.I.}, \bibinfo{author}{de~Oliveira, T.E.A.},
+  \bibinfo{author}{Emu, M.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{Sim2Schedule}: A simulator-guided {LLM} framework
+  for autonomous open-pit mine scheduling}.
+\newblock \bibinfo{howpublished}{arXiv:2606.10286}.
+%Type = Techreport
+\bibitem[{Mitchell et~al.(2011)Mitchell, O'Sullivan and
+  Dunning}]{mitchell2011pulp}
+\bibinfo{author}{Mitchell, S.}, \bibinfo{author}{O'Sullivan, M.},
+  \bibinfo{author}{Dunning, I.}, \bibinfo{year}{2011}.
+\newblock \bibinfo{title}{{PuLP}: A Linear Programming Toolkit for {Python}}.
+\newblock \bibinfo{type}{Technical Report}. Department of Engineering Science,
+  The University of Auckland.
+%Type = Article
+\bibitem[{Nemirovski and Shapiro(2006)}]{nemirovski2006}
+\bibinfo{author}{Nemirovski, A.}, \bibinfo{author}{Shapiro, A.},
+  \bibinfo{year}{2006}.
+\newblock \bibinfo{title}{Convex approximations of chance constrained
+  programs}.
+\newblock \bibinfo{journal}{SIAM Journal on Optimization} \bibinfo{volume}{17},
+  \bibinfo{pages}{969--996}.
+\newblock \DOIprefix\doi{10.1137/050622328}.
+%Type = Inproceedings
+\bibitem[{O'Donncha et~al.(2026)O'Donncha, Zhou, Martinez, Rayfield, Heath~III,
+  Langbridge and Vaculin}]{odonncha2026}
+\bibinfo{author}{O'Donncha, F.}, \bibinfo{author}{Zhou, N.},
+  \bibinfo{author}{Martinez, N.}, \bibinfo{author}{Rayfield, J.T.},
+  \bibinfo{author}{Heath~III, F.F.}, \bibinfo{author}{Langbridge, A.},
+  \bibinfo{author}{Vaculin, R.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Evidence-driven reasoning for industrial maintenance
+  using heterogeneous data}, in: \bibinfo{booktitle}{Proceedings of the 64th
+  Annual Meeting of the Association for Computational Linguistics (Industry
+  Track)}, pp. \bibinfo{pages}{736--748}.
+%Type = Article
+\bibitem[{Pei et~al.(2024)Pei, He, Liu, Chen and Zhang}]{pei2024}
+\bibinfo{author}{Pei, D.}, \bibinfo{author}{He, J.}, \bibinfo{author}{Liu, K.},
+  \bibinfo{author}{Chen, M.}, \bibinfo{author}{Zhang, S.},
+  \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Application of large language models and assessment
+  of their ship-handling theory knowledge and skills for connected maritime
+  autonomous surface ships}.
+\newblock \bibinfo{journal}{Mathematics} \bibinfo{volume}{12},
+  \bibinfo{pages}{2381}.
+%Type = Misc
+\bibitem[{{Qwen Team}(2026)}]{qwen35}
+\bibinfo{author}{{Qwen Team}}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{{Qwen3.5-4B} model card}.
+\newblock \bibinfo{howpublished}{\url{https://huggingface.co/Qwen/Qwen3.5-4B};
+  GGUF build \url{https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF}}.
+%Type = Inproceedings
+\bibitem[{Valmeekam et~al.(2023)Valmeekam, Marquez, Sreedharan and
+  Kambhampati}]{valmeekam2023}
+\bibinfo{author}{Valmeekam, K.}, \bibinfo{author}{Marquez, M.},
+  \bibinfo{author}{Sreedharan, S.}, \bibinfo{author}{Kambhampati, S.},
+  \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{On the planning abilities of large language models --
+  a critical investigation}, in: \bibinfo{booktitle}{Advances in Neural
+  Information Processing Systems 36 (NeurIPS 2023)}.
+%Type = Article
+\bibitem[{Wang et~al.(2011)}]{wang2011cycle}
+\bibinfo{author}{Wang, J.}, et~al., \bibinfo{year}{2011}.
+\newblock \bibinfo{title}{Cycle-life model for graphite-{LiFePO4} cells}.
+\newblock \bibinfo{journal}{Journal of Power Sources} \bibinfo{volume}{196},
+  \bibinfo{pages}{3942--3948}.
+\newblock \DOIprefix\doi{10.1016/j.jpowsour.2010.11.134}.
+%Type = Misc
+\bibitem[{Wang et~al.(2024)Wang, Jiao, Zhan, Lang, Huang, Wang, Yang and
+  Zhu}]{wang2023safety}
+\bibinfo{author}{Wang, Y.}, \bibinfo{author}{Jiao, R.}, \bibinfo{author}{Zhan,
+  S.S.}, \bibinfo{author}{Lang, C.}, \bibinfo{author}{Huang, C.},
+  \bibinfo{author}{Wang, Z.}, \bibinfo{author}{Yang, Z.}, \bibinfo{author}{Zhu,
+  Q.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Empowering autonomous driving with large language
+  models: A safety perspective}.
+\newblock \bibinfo{howpublished}{ICLR 2024 Workshop on Large Language Model
+  Agents; arXiv:2312.00812}.
+%Type = Misc
+\bibitem[{Yang et~al.(2024)Yang, Zhang and Hou}]{yang2024oceanplan}
+\bibinfo{author}{Yang, R.}, \bibinfo{author}{Zhang, F.}, \bibinfo{author}{Hou,
+  M.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{{OceanPlan}: Hierarchical planning and replanning for
+  natural language {AUV} piloting in large-scale unexplored ocean
+  environments}.
+\newblock \bibinfo{howpublished}{arXiv:2403.15369}.
+%Type = Article
+\bibitem[{Yang et~al.(2026)Yang, Qiao, Song et~al.}]{yang2026usvswarm}
+\bibinfo{author}{Yang, Z.}, \bibinfo{author}{Qiao, Y.}, \bibinfo{author}{Song,
+  M.}, et~al., \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{A decision architecture for unmanned surface vehicle
+  swarms using large language models and prompt engineering}.
+\newblock \bibinfo{journal}{Chinese Journal of Ship Research}
+  \bibinfo{volume}{21}, \bibinfo{pages}{39--51}.
+\newblock \DOIprefix\doi{10.19693/j.issn.1673-3185.04592}.
+
+\end{thebibliography}
